@@ -3,22 +3,24 @@ function options(id,callback,initial=0){
  function change(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));callback(i)}
  buttons.forEach((b,i)=>b.onclick=()=>change(i));change(initial)
 }
-options('cycle',i=>$('loopnote').innerHTML=[
+const loopShot=player('loopShot'),thought=player('thought')
+options('cycle',i=>{loopShot.draw([0,2.8,3,4][i]);$('loopnote').innerHTML=[
  '<b>Give the actor a motive</b>She wants to hide the letter without drawing attention to her hands.',
  '<b>Watch as a stranger</b>I know the secret. What could someone who has never read the script see?',
  '<b>Notice the gap</b>Her hand moves before he appears. Did she even notice him?',
- '<b>Give a smaller note</b>Keep the same gesture. Let us see him for a beat before she moves.'][i])
+ '<b>Give a smaller note</b>Keep the same gesture. Let us see him for a beat before she moves.'][i]})
 options('versions',i=>{
- const lines=[['2.0 s · One second early','She may already have decided to put it away.','An ordinary action could look unhurried.','Has the letter mattered at all?'],['3.0 s · At entry','The two actions coincide. Either motive is plausible.','A viewer might suspect anticipation.','Did she expect him?'],['4.0 s · One second later','His arrival may look like the trigger.','The same gesture might now feel guarded.','Is she keeping something from him?']][i]
+ thought.set(i-1);thought.draw(2.8);const lines=[['2.0 s · One second early','She may already have decided to put it away.','An ordinary action could look unhurried.','Has the letter mattered at all?'],['3.0 s · At entry','The two actions coincide. Either motive is plausible.','A viewer might suspect anticipation.','Did she expect him?'],['4.0 s · One second later','His arrival may look like the trigger.','The same gesture might now feel guarded.','Is she keeping something from him?']][i]
  $('steps').innerHTML=lines.map((v,j)=>'<div><b>'+['Timing','Possible cause','Emotional reading','Story question'][j]+'</b>'+v+'</div>').join('')
 },1)
 options('measures',i=>$('measure').innerHTML=[
  '<b>Did the edit land?</b>Measure the gap between requested and observed frames. Flag any change to the face, camera or background.',
  '<b>Did the director get the take?</b>Trace the versions they kept, rejected and revisited. Ask which choice felt hard to express and why.',
  '<b>Did viewers infer the intended cause?</b>Compare unprompted explanations with the fixed brief. Analyse emotion and confidence separately from the primary outcome.'][i])
+const thumbnails=Array.from({length:9},(_,i)=>{const cell=document.createElement('div');cell.id='thumb'+i;$('strip').append(cell);return player(cell.id)})
 const monitor=player('frame'),left=player('a'),right=player('b')
 let time=0,raf=0,mode='timeline',draft=0,takes,current
-function render(t){time=t;monitor.draw(t);$('seek').value=t;$('clock').textContent=t.toFixed(2)+' s';$('mark').disabled=t<1.5||t>4.5}
+function render(t){time=t;monitor.draw(t);$("strip").style.setProperty("--pos",t/6*100+"%");$('seek').value=t;$('clock').textContent=t.toFixed(2)+' s';$('mark').disabled=t<1.5||t>4.5}
 function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=time>=6?'Replay':'Play'}
 function play(){if(time>=6)render(0);let start=performance.now()-time*1000;$('play').textContent='Pause';function tick(n){render(Math.min(6,Math.max(0,(n-start)/1000)));if(time>=6)stop();else raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>raf?stop():play()
@@ -50,12 +52,12 @@ function list(){
  takes.forEach(({v,flag,parent,level},i)=>{
  const b=document.createElement('button');b.style.marginLeft=Math.min(4,level)*13+'px'
  b.innerHTML='<span>'+(i?'└ ':'')+title(i)+' · '+cue(v)+(i?' · from '+(parent+1):'')+'</span><span>'+flag+'</span>'
- b.setAttribute('aria-pressed',current===i);b.onclick=()=>load(i);$('tree').append(b)
+ const icon=document.createElement('i');icon.id='snap'+i;b.prepend(icon);$('tree').append(b);player(icon.id,v).draw(2.8);b.setAttribute('aria-pressed',current===i);b.onclick=()=>load(i);$('tree').append(b)
  })
  ;[...$('flags').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===takes[current].flag))
 }
 function load(i){
- current=i;$('feedback').textContent='';monitor.set(takes[i].v);render(0);stop();$('cue').value=cue(takes[i].v);edit(takes[i].v)
+ current=i;$('feedback').textContent='';monitor.set(takes[i].v);thumbnails.forEach((p,k)=>{p.set(takes[i].v);p.draw(k*.75)});render(0);stop();$('cue').value=cue(takes[i].v);edit(takes[i].v)
  $('active').textContent=title(i);$('noteLabel').textContent=title(i)+' · Script notes';$('notes').value=takes[i].note;list()
 }
 function setupPair(i,j){
@@ -78,3 +80,20 @@ function annotate(label,target){
 }
 $('inmark').onclick=()=>annotate('Entrance',3)
 $('outmark').onclick=()=>annotate('Disappearance',3+takes[current].v)
+const shots=[-1,0,1].map((v,i)=>player('shot'+i,v))
+let allTime=2.8,allFrame=0
+function drawAll(v){
+ allTime=v;shots.forEach(p=>p.draw(v));$('shuttle').value=v;$('tc').textContent='0'+v.toFixed(2)+' s'
+ $('triptych').style.setProperty('--pos',v/6*100+'%')
+}
+function pauseAll(){cancelAnimationFrame(allFrame);allFrame=0;$('runAll').textContent='▶　Play all three'}
+$('runAll').onclick=()=>{
+ if(allFrame)return pauseAll()
+ const start=performance.now();$('runAll').textContent='Ⅱ　Pause'
+ function tick(n){drawAll(Math.max(0,Math.min(6,(n-start)/1000)));if(allTime<6)allFrame=requestAnimationFrame(tick);else pauseAll()}
+ allFrame=requestAnimationFrame(tick)
+}
+$('shuttle').oninput=()=>{pauseAll();drawAll(+$('shuttle').value)}
+$('atEntry').onclick=()=>{pauseAll();drawAll(3)}
+$('strip').onclick=e=>{stop();render(6*(e.clientX-$('strip').getBoundingClientRect().left)/$('strip').clientWidth)}
+drawAll(2.8)

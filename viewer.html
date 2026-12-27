@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viewing room · Ziluo Zhou</title><link rel="stylesheet" href="style.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viewing room · Ziluo Zhou</title><link rel="stylesheet" href="style.css?v=3"></head>
 <body><main class="viewer"><small>Viewing room　 /　 Demo</small>
-<section id="clip"><h1>Watch one short scene</h1><p>The clip plays once. A question will follow. Nothing you enter is saved or sent.</p><div id="screen"></div><p><button class="primary" id="watch">Watch scene</button></p></section>
+<section id="clip"><h1>Watch one short scene</h1><p>The storyboard plays once. A question will follow. Nothing you enter is saved or sent.</p><div id="screen"></div><p><button class="primary" id="watch">Watch scene</button></p></section>
 <form autocomplete="off" id="form"><section id="first" hidden><h1><label for="why">What is this character doing, and why?</label></h1><textarea id="why" required></textarea><button class="primary">Continue</button></section>
 <section id="follow" hidden><h1>What did you notice?</h1><label for="feeling">What do you think she is feeling?</label><textarea id="feeling"></textarea><label for="evidence">What in the scene led you to that interpretation?</label><textarea id="evidence"></textarea><button class="primary">Continue to ratings</button></section>
 <section id="rate" hidden><h1>How strongly do you agree?</h1><p>1 = strongly disagree · 7 = strongly agree</p><div id="items"></div><button class="primary">Finish demo</button></section></form>
 <section id="end" hidden><h1>Thank you for watching.</h1><p>This was a demonstration. Your answers have been cleared.</p><p id="reveal"></p><a href="./#study">Read the study plan</a></section></main>
-<script src="motion.js"></script><script>
+<script src="motion.js?v=3"></script><script>
 const offset=Math.floor(Math.random()*3)-1,clipPlayer=player('screen',offset,()=>{$('clip').hidden=true;$('first').hidden=false;$('why').focus()})
 $('watch').onclick=()=>{$('watch').disabled=true;$('watch').textContent='Playing…';clipPlayer.play()}
 const questions=['His arrival prompted her to put the letter away.','She was trying to prevent him from seeing the letter.','She appeared tense or uneasy.','She was trying to hide her emotional reaction.','I am confident in my interpretation.']
