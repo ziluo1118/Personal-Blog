@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Directing the Moment · Ziluo Zhou</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#202e3d;font:16px/1.55 system-ui,sans-serif;--red:#ab3a21;--rule:#c7c7bc;--ink:#202e3d}main{width:min(950px,92%);margin:auto}header,footer,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid;letter-spacing:1px}footer{border-top:1px solid;border-bottom:none;margin:48px 0 20px}header,footer,.tag,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.1px}h1,h2,h3,blockquote{font-family:Georgia,serif;font-weight:400;line-height:1.09;margin:0}h1{font-size:clamp(44px,7.3vw,82px);letter-spacing:-.055em;margin:38px 0 12px}em,.tag,b{color:var(--red)}h2{font-size:clamp(29px,4vw,42px);letter-spacing:-.035em;margin:10px 0 15px}h3{font-size:25px;margin:16px 0 10px}p{margin:8px 0 16px}.intro{max-width:790px;font:21px/1.48 Georgia,serif}.line{border-top:1px solid var(--rule);padding-top:22px;margin-top:44px}.sheet{background:#fffef9;border:1px solid #8b908c;box-shadow:4px 5px 0 #e3e0d5;margin:28px 0 12px}.bar{padding:12px 18px;border-bottom:1px solid var(--rule)}.bench{display:grid;grid-template-columns:1.55fr 1fr}.panel{padding:18px;border-left:1px solid var(--rule)}.screen{padding:12px;background-image:radial-gradient(#21364a18 .85px,transparent .9px);background-size:13px 13px;align-self:center}.art{display:block;width:100%;color:var(--ink)}.row{flex-wrap:nowrap;gap:7px}.row>*{min-width:0}.grow,.options button{flex:1}button,textarea{font:inherit;font-size:14px;color:inherit;border:1px solid #aeb1a9;background:#fffef9;border-radius:4px;padding:9px 11px;cursor:pointer}button:hover{border-color:var(--red);color:var(--red)}button[aria-pressed=true],.dark,.dark:hover{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}.action{background:#a93822;border:0;color:white;width:100%;margin-top:12px;font-weight:600}.action:hover{background:#862e1c;color:white}input{accent-color:var(--red);width:100%;cursor:pointer;margin:0;min-height:26px}.hint,time{font-size:14px;color:#53616a}.options button{padding:8px 4px}.hint{margin:9px 0}.log{padding:14px 18px;border-top:1px solid var(--rule)}#takes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}textarea{resize:vertical;cursor:text;width:100%;display:block}#marks{margin:8px 0}.notes{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center}.scale{position:relative;margin:15px 6px 4px;background:linear-gradient(to right,transparent 49.7%,#7088a0 49.7% 50.3%,transparent 50.3%)}.scale span{display:block;text-align:center;font:12px monospace;background:#fffef9;color:#335473}.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:11px 8px}th{background:#eeeade}blockquote{border-left:3px solid var(--red);font-size:24px;padding:4px 18px;margin:18px 0;line-height:1.32}#comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#comparison:empty{display:none}dialog{width:min(550px,95vw);background:#faf8f1;color:inherit;border:1px solid;padding:20px}dialog::backdrop{background:#151d27dd}#answer{margin:14px 0}#prompt{margin-top:12px}.panel p{font-size:15px}a{color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d89137} [hidden]{display:none!important}
+@media(max-width:760px){.bench,.notes,.grid{grid-template-columns:1fr;gap:5px}.panel{border:0;border-top:1px solid var(--rule)}.intro{font-size:19px}.bar,.log,.panel{padding:12px}.screen{padding:6px}header,footer{font-size:10px}td,th{font-size:13px;padding:7px 4px}#comparison{grid-template-columns:1fr}.row{gap:5px}button{padding:8px}h1{margin-top:26px}}
+</style>
+<main>
+<header><span>Ziluo Zhou &nbsp; / &nbsp; Research notebook</span><span>Interaction sketch &nbsp; 01</span></header>
+<h1>Directing <em>the Moment</em></h1>
+<p class="intro">Can a director use a text prompt or a simple timeline to change what an audience reads into a gesture?</p>
+<p>On set, I’d talk an actor through what their character wanted. Often, only at the monitor would I think, <i>hold that look a little longer.</i> For a moment I was watching as a viewer, then deciding as a director what to change. I wonder how that exchange might work with a generated performance.</p>
+<div class="sheet">
+<div class="bar"><span class="tag">01 &nbsp; The letter &nbsp; / &nbsp; <span id="num"></span></span><button id="blind">Try the viewer prompt ↗</button></div>
+<div class="bench">
+<div class="screen"><div id="frame"></div><div class="row"><button id="play">▶ Play</button><input class="grow" id="scrub" type="range" min="0" max="6" step=".01" aria-label="Scrub shot"><time id="time"></time></div></div>
+<div class="panel">
+<small id="phase"></small>
+<p id="cue"></p>
+<div class="row options"><button id="tl">Timeline</button><button id="tx">Text prompt</button></div>
+<div id="timeline">
+<div class="scale"><span>↓ Entrance · 3.0 s</span><input id="offset" type="range" min="-2" max="2" step=".1" aria-label="Letter out of sight relative to entrance"></div>
+<div class="row options" id="presets"><button>Before</button><button>Together</button><button>After</button></div>
+<p class="hint" id="target"></p></div>
+<div id="prompt" hidden><textarea id="words" rows="3" aria-label="Timing prompt"></textarea><p class="hint">Sketch vocabulary only. Try “1 second before”, “together” or “0.5 seconds after” (up to 2 seconds).</p></div>
+<button class="action" id="save"></button></div></div>
+<div class="log">
+<div class="bar" style="padding:0;border:0"><small>Script supervisor’s log · <span id="logged"></span></small><button id="compare">Compare just after entry</button></div>
+<div id="takes"></div>
+<div class="notes"><div><div class="row options" id="marks"><button>过 Select</button><button>保 Keep</button><button>废 Reject</button></div></div><textarea id="note" rows="2" placeholder="Director’s note — What felt right? What would you change?" aria-label="Director’s note"></textarea></div>
+<div id="comparison"></div>
+</div></div>
+<p class="hint">Six-second storyboard simulation. Both controls drive the same drawing. No video model is running. Notes and takes last until you reload.</p>
+<section class="line">
+<div class="tag">02 &nbsp; / &nbsp; Proposed evaluation</div>
+<h2>What did the viewer see?</h2>
+<p>I’d first test whether the timing cue carries the meaning I expect. The entrance is the first frame in which the man is visible. The other cue is the first frame in which the letter is fully out of sight. I’d write down each intended reading before showing anyone the shot.</p>
+<table><thead><tr><th>Letter out of sight</th><th>Intended reading</th><th>Another plausible reading</th></tr></thead><tbody>
+<tr><td>2 s · Before</td><td>She anticipates his arrival and hides the letter.</td><td>She has simply finished reading.</td></tr>
+<tr><td>3 s · Together</td><td>It’s unclear whether his arrival prompted her.</td><td>She heard him approaching.</td></tr>
+<tr><td>4 s · After</td><td>Seeing him prompts her to hide the letter.</td><td>She puts it away to greet him.</td></tr></tbody></table>
+<div class="grid"><div><h3>Ask before suggesting</h3><p>In a separate screening, each viewer would see one randomly assigned version without the brief or controls. I’d keep framing, gaze, sound and gesture duration fixed. Before any ratings, I’d ask the viewer one question.</p>
+<blockquote>What is this character doing, and why?</blockquote>
+<p>Then I’d ask what in the shot led them to that reading. Two readers, unaware of the version, would code the answers separately for concealment and for what prompted the action. I’d keep unexpected readings and discuss disagreements.</p></div>
+<div><h3>Look for the gap</h3><p>Suppose the letter disappears at exactly four seconds. The director selects the take. A viewer says:</p>
+<blockquote>She saw him come in and cleared the desk so they could talk.</blockquote>
+<p>This imagined viewer picked up the trigger but missed the secrecy. I’d report how often each idea came up, and how often both did. For the middle version, I’d distinguish explicit uncertainty from simply leaving the cause unmentioned.</p></div></div>
+</section>
+<section class="line"><div class="tag">03 &nbsp; / &nbsp; A small comparison</div>
+<h2>Would I keep the take?</h2>
+<p>For the director comparison, I’d fix one brief across both conditions. <i>His arrival makes her hide a private letter.</i> Directors would start with the same take and revise it using either text alone or the timeline, with the same generation system and revision budget. I’d randomly assign the control and retain each director’s choices and notes.</p>
+<p>On set, we marked takes <b>过</b> (select), <b>保</b> (keep as an alternative) or <b>废</b> (reject). I’d ask what made a director keep one version in reserve. A note like “right moment, too deliberate” tells me something the timestamp misses.</p>
+<p>I’d compare the timing achieved, the director’s judgment and the share of fresh viewers who independently describe both the trigger and the concealment. A director could select a take that lands on cue yet tells viewers a different story.</p>
+<blockquote><small>One question I’d leave open</small><br>When he enters the frame, has she already heard him coming?</blockquote>
+</section>
+<footer><span>Ziluo Zhou &nbsp; / &nbsp; Work in progress</span><a href="#">Back to the sketch ↑</a></footer></main>
+<dialog id="modal"><div class="row"><small>Viewer preview</small><button id="close">Close ×</button></div><div id="view"></div><button id="replay">Replay</button><h3>What is this character doing, and why?</h3><textarea id="answer" rows="3" aria-label="Your interpretation"></textarea><button class="dark" id="reveal" disabled>Reveal the director’s intention</button><p id="reading" hidden></p><p class="hint">A walkthrough only. Your response stays on this page and is discarded on close.</p></dialog>
+<script>
+const $=id=>document.getElementById(id), labels=['Select','Keep','Reject'], titles=['Before','Together','After'],intents=[...document.querySelectorAll('tbody tr')].map(r=>r.cells[1].textContent);
+let serial=0;
+function art(el){
+ const id='door'+serial++;
+ el.innerHTML=`<svg class="art" viewBox="0 0 520 290" role="img" aria-label="A seated woman puts away an envelope. A man enters through the doorway.">
+ <defs><clipPath id="${id}"><rect x="354" y="37" width="118" height="220"/></clipPath></defs>
+ <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+ <path opacity=".45" d="M16 254l482 1M20 260l180 -1M34 40l2 115 72 -1 -2 -116zM70 43l1 108M35 96l70 -1M45 88l17 -25m-9 23 9 -13M22 14h24M22 14v19M498 14h-24M498 14v19"/>
+ <path d="M346 253l1 -222 133 -2 1 225M354 253V37h118v216"/>
+ <g clip-path="url(#${id})"><g data-man stroke-width="4"><circle cx="0" cy="84" r="21" fill="#fffef9"/><path fill="currentColor" d="M-20 82Q-19 52 8 64Q27 68 19 94L10 76Z"/><path d="M0 106l-1 72 -21 75M-1 178l23 75M-30 160L0 115l29 43M-14 86h.1"/></g></g>
+ <path d="M130 148l6 69h65M144 222l-6 39m53 -40 7 41M171 214l68 4 11 39" stroke-width="4"/>
+ <g stroke-width="4"><path d="M184 119Q164 155 169 211"/><circle cx="192" cy="95" r="25" fill="#fffef9"/>
+ <path fill="currentColor" d="M216 90Q202 60 177 75T160 136Q183 138 188 108L197 85Z"/><circle cx="167" cy="75" r="11" fill="currentColor"/><path d="M207 101h.2"/>
+ <path data-arm/><g data-letter stroke="#ab3a21" stroke-width="2.8"><rect x="-27" y="-15" width="54" height="30" fill="#ffe3c9"/><path d="M-27 -14L0 3l27 -17"/></g></g>
+ <path fill="#fffef9" d="M193 191H324V262H193Z"/><path d="M186 191h146M205 199h107M247 207h18M198 266h122"/>
+ </g></svg>`;
+ let m=el.querySelector('[data-man]'),a=el.querySelector('[data-arm]'),l=el.querySelector('[data-letter]');
+ return (t,d)=>{let f=Math.min(1,Math.max(0,(t-3-d+.6)/.6)),x=248+5*f,y=145+61*f;m.style.visibility=t<3?'hidden':'visible';m.setAttribute('transform','translate('+(485-75*Math.min(1,Math.max(0,t-3)))+' 0)');l.setAttribute('transform','translate('+x+' '+y+')');a.setAttribute('d','M181 137L211 '+(169+18*f)+'L'+(x-26)+' '+y)};
+}
+const draw=art($('frame')),viewer=art($('view'));
+let takes=[{d:1,method:'Original',mark:-1,note:''}],i=0,t=3.35,d=1,mode='Timeline',running=false,raf,comp=false,vr;
+const take=()=>takes[i],name=j=>'Take '+String(j+1).padStart(2,'0'),desc=v=>v===0?'at the entrance':Math.abs(v).toFixed(1)+' s '+(v<0?'before':'after')+' entry';
+function render(){draw(t,d);$('time').textContent=t.toFixed(1)+' / 6 s';$('scrub').value=t}
+function pause(){cancelAnimationFrame(raf);running=false;$('play').textContent='▶ Play'}
+function play(){pause();running=true;$('play').textContent='Ⅱ Pause';let start=performance.now()-t*1000;function tick(now){t=Math.min(6,(now-start)/1000);render();if(t<6)raf=requestAnimationFrame(tick);else pause()}raf=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(running)return pause();if(t>=6||t===3.35)t=0;play()};
+$('scrub').oninput=e=>{pause();t=+e.target.value;render()};
+function press(b,s){b.setAttribute('aria-pressed',s)}
+function change(v){
+ d=v;$('offset').value=d;$('target').textContent='Letter hidden '+desc(d)+'.';
+ [...$('presets').children].forEach((b,j)=>press(b,j-1===d));
+ $('phase').textContent=d===take().d?'Specify the timing':'Revision preview';
+ $('save').textContent=d===take().d?'Play this cue':'Save & play new take';
+ $('num').textContent=name(i)+(d!==take().d?' · draft':'');render()
+}
+function setMode(m){mode=m;let a=m==='Timeline';$('timeline').hidden=!a;$('prompt').hidden=a;press($('tl'),a);press($('tx'),!a);$('words').value='Put the letter away '+(d===0?'as he enters.':Math.abs(d)+' second'+(Math.abs(d)===1?'':'s')+(d<0?' before':' after')+' he enters.');$('words').setCustomValidity('');$('save').disabled=false;change(d)}
+$('tl').onclick=()=>setMode('Timeline');$('tx').onclick=()=>setMode('Text');
+$('words').oninput=()=>{let s=$('words').value.toLowerCase(),m=s.match(/(\d*\.?\d+)\s*(?:seconds?|s)\s*(before|after)/),v=m?Number(m[1])*(m[2]==='before'?-1:1):/together|as he enters|same time/.test(s)?0:NaN;
+let valid=Math.abs(v)<=2&&Number.isInteger(Math.abs(v)*10);$('save').disabled=!valid;if(valid)change(v);else $('save').textContent='Use 0–2 seconds in 0.1 s steps'};
+$('offset').oninput=e=>change(+e.target.value);
+[...$('presets').children].forEach((b,j)=>b.onclick=()=>{pause();t=3.35;change(j-1)});
+function log(){ $('logged').textContent=name(i);
+ $('takes').replaceChildren();takes.forEach((k,j)=>{let b=document.createElement('button');b.textContent=name(j)+' · '+k.method+' · '+(k.d>0?'+':'')+k.d+'s'+(k.mark<0?'':' · '+labels[k.mark]);press(b,j===i);b.onclick=()=>load(j);$('takes').append(b)});
+ [...$('marks').children].forEach((b,j)=>{press(b,take().mark===j);b.onclick=()=>{take().mark=take().mark===j?-1:j;log()}});
+ $('note').value=take().note;$('note').ariaLabel='Notes for '+name(i);$('compare').disabled=takes.length<2;
+ $('comparison').replaceChildren();if(comp)takes.forEach((k,j)=>{let el=document.createElement('div');$('comparison').append(el);art(el)(3.12,k.d);let p=document.createElement('div');p.textContent=name(j)+' · '+desc(k.d);el.append(p)})
+}
+$('compare').onclick=()=>{comp=!comp;$('compare').textContent=comp?'Hide comparison':'Compare just after entry';log()};
+$('note').oninput=e=>take().note=e.target.value;
+function load(j){pause();i=j;t=3.35;d=take().d;$('cue').textContent=name(i)+' · The letter disappears '+desc(d)+'. Try a different cue, then watch again.';setMode(mode);log()}
+$('save').onclick=()=>{if(d!==take().d){takes.push({d,method:mode,mark:-1,note:''});load(takes.length-1)}t=0;play()};
+load(0);
+let version;
+function replay(){cancelAnimationFrame(vr);let start=performance.now();function loop(now){let sec=(now-start)/1000;viewer(sec,version-1);if(sec<6)vr=requestAnimationFrame(loop)}vr=requestAnimationFrame(loop)}
+$('blind').onclick=()=>{pause();version=Math.floor(Math.random()*3);$('modal').showModal();replay()};
+$('close').onclick=()=>$('modal').close();$('modal').onclose=()=>{cancelAnimationFrame(vr);$('answer').value='';$('reveal').disabled=true;$('reading').hidden=true};
+$('replay').onclick=replay;$('answer').oninput=()=>$('reveal').disabled=!$('answer').value.trim();
+$('reveal').onclick=()=>{$('reading').textContent=titles[version]+' — '+intents[version]+' What in the shot led you to your reading?';$('reading').hidden=false};
+</script></html>
