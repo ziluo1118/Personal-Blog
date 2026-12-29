@@ -26,14 +26,35 @@ aside{background:#eeebe1;padding:20px 24px;margin-top:12px}
 aside p{margin-bottom:0}.refs a{color:var(--red);text-underline-offset:3px}
 #follow{margin:12px 0}#modal textarea{margin:6px 0 10px}#modal{max-height:94dvh}
 @media(max-width:650px){.method{grid-template-columns:1fr;gap:10px}body{font-size:16px}h1{font-size:clamp(33px,9.8vw,55px)}td,th{padding:8px 4px}header,footer{font-size:10px}.line{margin-top:34px!important}aside{padding:16px}}
+body{--ink:#15223b;--red:#304fc1;--rule:#d9dee8;background:#fff;color:var(--ink);font-size:17px;line-height:1.63}
+main{width:min(1040px,90%)}header,footer{border-color:var(--rule);text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;padding:23px 0}
+.by,nav{display:flex;align-items:center;gap:12px}.by{font-weight:700}.by svg{color:var(--red)}nav{gap:28px;font-size:14px}nav a{text-decoration:none}
+nav a:hover{color:var(--red)}.hero{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:5%;padding:55px 0 44px}
+h1,h2{font:500 clamp(58px,8.3vw,99px)/.94 Newsreader,Georgia,serif;letter-spacing:-.052em;margin:22px 0 0}
+h1 em{font-size:1em}h2{font-size:clamp(36px,4vw,50px);margin:16px 0 22px;line-height:1.04;letter-spacing:-.036em}
+.hero p{margin:15px 0 0;color:#47536a}.hero .intro{font-size:clamp(21px,2.1vw,26px);color:var(--ink);line-height:1.3;letter-spacing:-.03em}.tag,small{font-size:11px;letter-spacing:.13em}
+.sheet{margin:0;border:1px solid #dce0eb;border-radius:15px;box-shadow:0 10px 30px #1222490b;overflow:hidden;background:white}
+.sheet>.bar{background:#f4f6fb;padding:10px 22px}.sheet>.bar button,#compare{background:transparent;color:var(--red);border:0;padding:5px}.bench{grid-template-columns:1.65fr 1fr}
+.panel{background:#182641;color:white;border:0;padding:25px;display:flex;flex-direction:column;justify-content:center}.panel small,.panel .hint,.scale span{color:#cedbff}.scale span{background:#182641}.panel button{background:#243555;border-color:#435475;color:#dae2f5}
+.panel button[aria-pressed=true]{background:#f1f5ff;color:#193379}.panel .action{background:#516de1;color:white}.panel .action:hover{background:#3a59d4}
+.panel textarea{background:#fff;color:var(--ink)}.panel input{accent-color:#9fb3ff}.panel .options{gap:4px}
+button,textarea{background:white;border-radius:7px;border-color:#cfd6e4}button{font-weight:500}
+.screen{padding:14px 22px;background-size:17px 17px}.screen .row{background:white;padding-top:8px}
+.log{padding:16px 22px}.hint,.key{color:#606c83;font-size:14px}main>p.hint{margin:14px auto;text-align:center;max-width:none}
+section.line{width:min(760px,100%);margin:72px auto 0;padding-top:34px}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}.beats div{background:#f1f4fc;padding:12px;border-radius:9px;font-size:15px}.beats svg{display:block;width:100%;margin-top:9px}.beats span{float:right;color:var(--red)}
+.key{margin:9px 0 24px}aside,th{background:#f1f4fc}aside{border-radius:10px;margin:15px 0 22px}aside blockquote{padding:0;border:0}.method{grid-template-columns:1fr 1.85fr;padding:23px 0}.method small{letter-spacing:.08em}
+.outro{margin-bottom:75px!important}dialog{background:white;border:0;border-radius:14px}
+@media(max-width:800px){.hero,.bench{grid-template-columns:1fr;gap:0}.hero{padding:30px 0}.hero h1 br{display:none}.hero h1 br+em:before{content:' '}h1{font-size:9.2vw}.panel{padding:17px}.screen{padding:10px}.sheet>.bar,.log{padding:10px 12px}.method{grid-template-columns:1fr;padding:17px 0}nav{gap:12px;font-size:12px}header{padding:15px 0}.beats div{padding:8px;font-size:13px}.beats span{float:none;display:block}section.line{margin-top:44px}.by{font-size:14px}.tag{letter-spacing:.07em}.hero p{font-size:16px}.hero .intro{font-size:20px}.sheet>.bar{gap:0}.sheet>.bar button{font-size:12px}}
 </style>
 <main>
-<header><span>Ziluo Zhou &nbsp; / &nbsp; Research notebook</span><span>Interaction sketch &nbsp; 01</span></header>
-<h1>Directing <em>the Moment</em></h1>
-<p class="intro">Can a director use a text prompt or a simple timeline to change what an audience reads into a gesture?</p>
-<p>On set, I’d talk an actor through what their character wanted. Often, only at the monitor would I think, <i>hold that look a little longer.</i> For a moment I was watching as a viewer, then deciding as a director what to change. I wonder how that exchange might work with a generated performance.</p>
+<header><span class="by"><svg width="27" height="21" viewBox="0 0 27 21" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 2h24v17H1zM1 2l12 10L25 2"/></svg>Ziluo Zhou</span><nav><a href="#sketch">Sketch</a><a href="#pilot">Viewer pilot</a><a href="#evaluation">Evaluation</a></nav></header>
+<div class="hero"><div><span class="tag">AI video &nbsp; / &nbsp; Interaction sketch</span><h1>Directing<br><em>the Moment</em></h1></div>
+<div><p class="intro">Can a director change what a gesture means to an audience by changing when it happens?</p>
+<p>On set, I’d talk an actor through what their character wanted. Sometimes it was only at the monitor that I’d think, <i>hold that look a little longer.</i> How would I give that note to a video model?</p></div></div>
+<div id="sketch"></div>
 <div class="sheet">
-<div class="bar"><span class="tag">01 &nbsp; The letter &nbsp; / &nbsp; <span id="num"></span></span><button id="blind">Try the viewer prompt ↗</button></div>
+<div class="bar"><span class="tag">The letter &nbsp; / &nbsp; <span id="num"></span></span><button id="blind">Viewer preview ↗</button></div>
 <div class="bench">
 <div class="screen"><div id="frame"></div><div class="row"><button id="play">▶ Play</button><input class="grow" id="scrub" type="range" min="0" max="6" step=".01" aria-label="Scrub shot"><time id="time"></time></div></div>
 <div class="panel">
@@ -52,13 +73,15 @@ aside p{margin-bottom:0}.refs a{color:var(--red);text-underline-offset:3px}
 <div class="notes"><div><div class="row options" id="marks"><button>过 Select</button><button>保 Keep</button><button>废 Reject</button></div></div><textarea id="note" rows="2" placeholder="Director’s note — What felt right? What would you change?" aria-label="Director’s note"></textarea></div>
 <div id="comparison"></div>
 </div></div>
-<p class="hint">Six-second storyboard simulation. Both controls drive the same drawing. No video model is running. Notes and takes last until you reload.</p>
-<section class="line">
-<div class="tag">02 &nbsp; / &nbsp; Viewer pilot</div>
+<p class="hint">Six-second animatic · Both inputs control the same drawing. No model runs here. Reloading clears the log.</p>
+<section class="line" id="pilot"><div class="tag">01 &nbsp; / &nbsp; Viewer pilot</div>
 <h2>What made her put the letter away?</h2>
-<p>Before comparing interfaces, I’d check whether shifting one gesture changes the story people tell about it. I’d write down three intended readings in advance. Each viewer would see just one randomly assigned clip, without the brief, timeline or other takes.</p>
-<blockquote>What is this character doing, and why?</blockquote>
-<p>I’d record the first answer before asking, “What in the scene gave you that impression?” Any ratings would come last. This keeps my own reading out of the question.</p>
+<p>I’d first check whether moving the gesture changes what viewers infer. The man appears at 3 seconds. Only the timing of the same gesture shifts.</p>
+<div class="beats"><div><strong>Before</strong><span>2 s</span><svg viewBox="0 0 240 48" aria-hidden="true"><path stroke="#b1b8ca" d="M6 24H234"/><path stroke="#172442" stroke-width="2" d="M120 3V45"/><g transform="translate(82,24)" stroke="#3157d3" stroke-width="1.7" fill="white"><path d="M-12 -8H12V8H-12Z M-12 -8L0 1L12 -8"/></g></svg></div><div><strong>Together</strong><span>3 s</span><svg viewBox="0 0 240 48" aria-hidden="true"><path stroke="#b1b8ca" d="M6 24H234"/><path stroke="#172442" stroke-width="2" d="M120 3V45"/><g transform="translate(120,24)" stroke="#3157d3" stroke-width="1.7" fill="white"><path d="M-12 -8H12V8H-12Z M-12 -8L0 1L12 -8"/></g></svg></div><div><strong>After</strong><span>4 s</span><svg viewBox="0 0 240 48" aria-hidden="true"><path stroke="#b1b8ca" d="M6 24H234"/><path stroke="#172442" stroke-width="2" d="M120 3V45"/><g transform="translate(158,24)" stroke="#3157d3" stroke-width="1.7" fill="white"><path d="M-12 -8H12V8H-12Z M-12 -8L0 1L12 -8"/></g></svg></div></div>
+<p class="key">The envelope marks when the letter disappears. The vertical line marks his entrance.</p>
+<p>I’d write down my intended readings in advance. Each viewer would see one randomly assigned version, with no brief or controls. Before any rating, I’d ask:</p>
+<blockquote>“What is this character doing, and why?”</blockquote>
+<p>Only after recording that answer would I ask what in the scene led them to it.</p>
 <details><summary>Three intended readings to test</summary>
 <p>The man first appears at 3 s. I’d shift the same hand movement, holding its duration, framing, gaze, lighting and soundtrack constant. The times below mark when the letter fully disappears.</p>
 <table><thead><tr><th>Letter hidden</th><th>Intended reading</th><th>Another plausible reading</th></tr></thead><tbody>
@@ -67,24 +90,23 @@ aside p{margin-bottom:0}.refs a{color:var(--red);text-underline-offset:3px}
 <tr><td>4 s · After</td><td>His arrival prompts her to hide the letter.</td><td>She puts it away to greet him.</td></tr></tbody></table>
 <p>At 3 s the gesture ends as he appears, so her hand has already started moving. I’d be curious which moment viewers notice.</p><p>I’d compare how often viewers describe anticipation, a reaction or genuine uncertainty in each version. If the readings barely differ, I’d revisit the scene before testing either interface.</p></details>
 </section>
-<section class="line"><div class="tag">03 &nbsp; / &nbsp; Proposed evaluation</div>
+<section class="line" id="evaluation"><div class="tag">02 &nbsp; / &nbsp; Proposed evaluation</div>
 <h2>Did the take convey the director’s intent?</h2>
-<p>For the comparison I’d use one brief across both groups. <b>She hides a private letter because he comes in.</b> I’d randomly assign filmmakers to revise the same initial shot with text alone or with the timeline, using the same video model and the same number of attempts. Each director would choose a final take.</p>
-<div class="method"><div><h3>Did the timing change?</h3><small>Frame annotation</small></div><p>Mark his first visible frame and the first frame with the letter fully hidden. Compare the actual order with the director’s request. Where a director specified a precise interval, measure the error in seconds. Flag any changes in gaze or expression that could also alter the reading.</p></div>
-<div class="method"><div><h3>Why keep this take?</h3><small>Replay interview · Thematic analysis</small></div><p>On set we marked takes 过 (select), 保 (keep in reserve) or 废 (reject). I’d replay two takes with the director and ask, “What made you keep this one in reserve?” I’d analyse their notes and interview accounts for recurring reasons behind revisions, including moments when watching a take changed what they wanted.</p></div>
-<div class="method"><div><h3>What came across?</h3><small>Open responses · Content analysis</small></div><p>Fresh viewers would see one final take each. Two coders blind to the condition would independently mark whether each first answer mentions <b>his arrival as the trigger</b> and <b>her wish to conceal the letter</b>. They’d discuss disagreements and retain alternative readings. Silence about a motive would stay distinct from explicit uncertainty.</p></div>
-<aside><small>Worked example &nbsp; / &nbsp; Hypothetical</small>
+<p>I’d give directors one brief. <b>She hides a private letter because he comes in.</b> Everyone starts with the letter already out of sight when he enters. Directors could keep that take or revise it, explaining their choice either way.</p>
+<p>I’d randomly assign directors to give timing instructions in words or on a timeline. Both groups would use the same base prompt, model and attempt limit. I’d log each revision and have each director pick one final take.</p>
+<div class="method"><div><h3>Timing</h3><small>Frame annotation</small></div><p>I’d mark his first visible frame and the first frame with the letter fully hidden. Did the shot follow the requested order? I’d measure error in seconds only for precise requests, and flag changes in expression or gaze.</p></div>
+<div class="method"><div><h3>Director’s judgment</h3><small>Replay interview</small></div><p>On set we marked takes 过 (select), 保 (keep in reserve) or 废 (reject). I’d replay the director’s choices and ask what they noticed. I’d look across interviews and notes for recurring reasons to revise, including moments when the director changed their mind.</p></div>
+<div class="method"><div><h3>Audience reading</h3><small>Content analysis</small></div><p>New viewers would each see one randomly assigned final take. Two readers unaware of the interface would independently code the first answers for two ideas. Did his arrival prompt her action? Was she trying to hide the letter? They’d compare codes, discuss disagreements and distinguish an unstated motive from a different one.</p></div>
+<aside><small>An imagined viewer’s reply</small>
 <blockquote>“She saw him come in and cleared the desk so they could talk.”</blockquote>
 <p>The viewer connects her action to his arrival. They give her a different motive. Even if the timing is exact and the director selects the take, only one part of the brief comes through.</p></aside>
-<p style="margin-top:20px">My main measure would be the share of viewers who spontaneously mention both ideas for each final take. I’d compare those shares across the two groups of directors, keeping each take’s timing and director’s notes alongside it.</p>
+<p>For each director’s final take, I’d calculate the proportion of viewers who spontaneously express both ideas. I’d compare those proportions across groups, giving each director equal weight. This measures what viewers volunteer. A viewer might understand something without saying it.</p>
 <details class="refs"><summary>Method notes</summary><p>For the directors’ accounts, I’d draw on <a href="https://repository.ncrm.ac.uk/resources/online/all/video_stimulated_research_methods">Nind’s introduction to video-stimulated recall</a> and <a href="https://doi.org/10.1191/1478088706qp063oa">Braun and Clarke’s thematic analysis</a>. The two predefined codes apply only to viewers’ first answers.</p></details>
 </section>
-<section class="line"><div class="tag">04 &nbsp; / &nbsp; One question I’d leave open</div>
-<h2>When does he arrive for the audience?</h2>
-<p>As a director, I might let footsteps reach the room before the man does. A shadow could cross the letter, or a strip of cool light could fall across a warm desk as the door opens. A viewer might already be expecting someone. They might even feel uneasy before they know why.</p>
-<p>That leaves me with three moments that might fall seconds apart. When do we sense someone is coming? When do we think <em>she</em> knows? When do we actually see him?</p>
-<p>I’d hold those cues steady in the first study. Later, I’d try moving just the sound of the footsteps. Could the same gesture, at the very same frame, suddenly look like a reaction?</p>
-</section>
+<section class="line outro"><div class="tag">03 &nbsp; / &nbsp; A note from behind the monitor</div>
+<h2>I keep coming back to the footsteps.</h2>
+<p>I’ve been wondering when the man first arrives for someone watching this scene. I might let his footsteps reach the room a second before we see him. A shadow might cross the letter, or a sliver of cool light might fall across the warm desk. We might feel the room change before we know why.</p>
+<p>As I sketched the shot, I realised I could mark the exact frame he appears in, but I couldn’t say quite when I thought she’d noticed him. I’d keep sound and light fixed in this first pass. I’d love to hear what you think of trying one small variation later. If we heard his footsteps a beat earlier, would the very same gesture feel like a response?</p></section>
 <footer><span>Ziluo Zhou &nbsp; / &nbsp; Work in progress</span><a href="#">Back to the sketch ↑</a></footer></main>
 <dialog id="modal"><div class="row"><small>Viewer preview</small><button id="close">Close ×</button></div><div id="view"></div><button id="replay">Replay</button><h3>What is this character doing, and why?</h3><textarea id="answer" rows="3" aria-label="Your interpretation"></textarea><button class="dark" id="next" disabled>Continue</button><div id="follow" hidden><label>What in the scene gave you that impression?<textarea rows="2" id="evidence"></textarea></label><button class="dark" id="reveal">Reveal the director’s intention</button></div><p id="reading" hidden></p><p class="hint">A walkthrough only. Your response stays on this page and is discarded on close.</p></dialog>
 <script>
@@ -101,23 +123,23 @@ function art(el){
  <path d="M130 148l6 69h65M144 222l-6 39m53 -40 7 41M171 214l68 4 11 39" stroke-width="4"/>
  <g stroke-width="4"><path d="M184 119Q164 155 169 211"/><circle cx="192" cy="95" r="25" fill="#fffef9"/>
  <path fill="currentColor" d="M216 90Q202 60 177 75T160 136Q183 138 188 108L197 85Z"/><circle cx="167" cy="75" r="11" fill="currentColor"/><path d="M207 101h.2"/>
- <path data-arm/><g data-letter stroke="#ab3a21" stroke-width="2.8"><rect x="-27" y="-15" width="54" height="30" fill="#ffe3c9"/><path d="M-27 -14L0 3l27 -17"/></g></g>
+ <path data-arm/><g data-letter stroke="#3055cf" stroke-width="2.8"><rect x="-27" y="-15" width="54" height="30" fill="#dce5ff"/><path d="M-27 -14L0 3l27 -17"/></g></g>
  <path fill="#fffef9" d="M193 191H324V262H193Z"/><path d="M186 191h146M205 199h107M247 207h18M198 266h122"/>
  </g></svg>`;
  let m=el.querySelector('[data-man]'),a=el.querySelector('[data-arm]'),l=el.querySelector('[data-letter]');
  return (t,d)=>{let f=Math.min(1,Math.max(0,(t-3-d+.6)/.6)),x=248+5*f,y=145+61*f;m.style.visibility=t<3?'hidden':'visible';m.setAttribute('transform','translate('+(485-75*Math.min(1,Math.max(0,t-3)))+' 0)');l.setAttribute('transform','translate('+x+' '+y+')');a.setAttribute('d','M181 137L211 '+(169+18*f)+'L'+(x-26)+' '+y)};
 }
 const draw=art($('frame')),viewer=art($('view'));
-let takes=[{d:1,method:'Original',mark:-1,note:''}],i=0,t=3.35,d=1,mode='Timeline',running=false,raf,comp=false,vr;
+let takes=[{d:-1,method:'Original',mark:-1,note:''}],i=0,t=1.35,d=-1,mode='Timeline',running=false,raf,comp=false,vr;
 const take=()=>takes[i],name=j=>'Take '+String(j+1).padStart(2,'0'),desc=v=>v===0?'at the entrance':Math.abs(v).toFixed(1)+' s '+(v<0?'before':'after')+' entry';
 function render(){draw(t,d);$('time').textContent=t.toFixed(1)+' / 6 s';$('scrub').value=t}
 function pause(){cancelAnimationFrame(raf);running=false;$('play').textContent='▶ Play'}
 function play(){pause();running=true;$('play').textContent='Ⅱ Pause';let start=performance.now()-t*1000;function tick(now){t=Math.min(6,(now-start)/1000);render();if(t<6)raf=requestAnimationFrame(tick);else pause()}raf=requestAnimationFrame(tick)}
-$('play').onclick=()=>{if(running)return pause();if(t>=6||t===3.35)t=0;play()};
+$('play').onclick=()=>{if(running)return pause();if(t>=6||t===3.35||t===1.35)t=0;play()};
 $('scrub').oninput=e=>{pause();t=+e.target.value;render()};
 function press(b,s){b.setAttribute('aria-pressed',s)}
 function change(v){
- d=v;$('offset').value=d;$('target').textContent='Letter hidden '+desc(d)+'.';
+ d=v;$('cue').textContent=d===take().d?name(i)+' · The letter disappears '+desc(d)+'. Try a different cue, then watch again.':'Preview · The letter disappears '+desc(d)+'. Save to review this take.';$('offset').value=d;$('target').textContent='Letter hidden '+desc(d)+'.';
  [...$('presets').children].forEach((b,j)=>press(b,j-1===d));
  $('phase').textContent=d===take().d?'Specify the timing':'Revision preview';
  $('save').textContent=d===take().d?'Play this cue':'Save & play new take';
@@ -137,7 +159,7 @@ function log(){ $('logged').textContent=name(i);
 }
 $('compare').onclick=()=>{comp=!comp;$('compare').textContent=comp?'Hide comparison':'Compare just after entry';log()};
 $('note').oninput=e=>take().note=e.target.value;
-function load(j){pause();i=j;t=3.35;d=take().d;$('cue').textContent=name(i)+' · The letter disappears '+desc(d)+'. Try a different cue, then watch again.';setMode(mode);log()}
+function load(j){pause();i=j;t=j===0?1.35:3.35;d=take().d;$('cue').textContent=name(i)+' · The letter disappears '+desc(d)+'. Try a different cue, then watch again.';setMode(mode);log()}
 $('save').onclick=()=>{if(d!==take().d){takes.push({d,method:mode,mark:-1,note:''});load(takes.length-1)}t=0;play()};
 load(0);
 let version;
