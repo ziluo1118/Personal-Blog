@@ -132,6 +132,7 @@ h2{text-wrap:balance}.sheet .status span:before{display:inline-block;width:14px}
 .screening{padding-top:5px}.screening small{font:14px/1.4 "DM Sans",sans-serif;text-transform:none;color:#605746;letter-spacing:0;margin-top:4px}
 .flowdown{font:22px/1.35 Georgia,serif;color:#926b50}.ask{padding:12px;background:#e9dfc9}.ask blockquote{margin:10px 0 0;font-size:26px}.result{color:#89351f;font-weight:600}.followup,.result{font-size:17px}.criteria td:first-child{white-space:nowrap}
 @media(max-width:600px){.pilotmap{padding:16px 9px}.versions{grid-template-columns:1fr;gap:5px;text-align:left}.versions div{padding:8px 10px}.versions strong{margin-bottom:2px}.pilotmap .fork{width:5%;margin:auto;height:25px}.pilotmap .fork path{display:none}.pilotmap .fork{display:none}.screening:before{content:'↓';display:block;color:#926b50;padding-bottom:6px}.ask blockquote{font-size:23px}}
+.versions{padding-top:0;gap:14px}.versions div{margin:0;padding:10px 0;border:0;border-top:1px solid var(--rule);background:none}.versions i{font:italic 25px/1.2 Newsreader,Georgia,serif;display:block;color:var(--red);margin:7px 0}.versions span{display:block;line-height:1.45}.intent{margin-top:32px}.codes div{display:grid;grid-template-columns:155px 1fr;gap:10px;border-top:1px solid var(--rule);padding:12px 0;line-height:1.43;font-size:16px}.codes b{color:var(--red);font-weight:500}.criteria+.criteria{border-top:none}.criteria table{table-layout:fixed}.criteria td:first-child,.criteria th,.criteria td{white-space:normal;overflow-wrap:anywhere}.criteria th{font:600 14px/1.3 'DM Sans',sans-serif}.criteria p{font-size:16px}.criteria a{color:var(--red)}@media(max-width:600px){.codes div{grid-template-columns:1fr;gap:3px}.criteria th,.criteria td{font-size:12px;padding:6px 2px}.versions{gap:5px}.versions i{font-size:22px}.screening:before{display:none}}
 </style>
 <main>
 <header><span class="by">Ziluo Zhou &nbsp; / &nbsp; Interaction sketch</span><nav><a href="#sketch">Sketch</a><a href="#pilot">Viewer pilot</a><a href="#evaluation">Evaluation</a></nav></header>
@@ -169,19 +170,21 @@ h2{text-wrap:balance}.sheet .status span:before{display:inline-block;width:14px}
 <h2>What made her put the letter away?</h2>
 <p>I’d first check whether moving the gesture changes what viewers infer. The man appears at 3 seconds. Only the timing of the same gesture shifts.</p>
 <div id="tripbox" style="scroll-margin-top:12vh"><div id="trip"></div><div class="row"><button id="sync" class="dark">▶ Compare at ½ speed</button><input id="race" class="grow" aria-label="Scrub all three versions" type="range" min="1" max="5" step=".01" value="2.7"><time id="clock"></time><button id="entry">At entry</button></div><p class="key">Watch all three across the entrance. Try pausing just before he enters, then scrub forward to see which gestures have finished.</p></div>
-<p>The entrance is his first visible frame. The letter cue is the first frame in which the envelope is completely hidden. In the middle take, her hand is already moving when he comes in. I wonder which part of that gesture viewers will notice.</p>
+<div class="intent"><small>Director’s notes &nbsp; / &nbsp; Intended narrative readings</small>
+<p>In every take, I want her to keep the letter from him. What I’m changing is the timing. What I’m curious about is the connection viewers make between the two actions.</p>
+<div class="versions">
+<div><strong>Before · 2 s</strong><i>Anticipation</i><span>She expects him and hides the letter before he arrives.</span></div>
+<div><strong>Together · 3 s</strong><i>Ambiguity</i><span>She hides the letter, but it’s unclear whether his arrival prompted her.</span></div>
+<div><strong>After · 4 s</strong><i>Reaction</i><span>She hides the letter in response to his arrival.</span></div>
+</div></div>
+<p>I’m marking the first frame he’s visible and the first frame the letter is completely hidden. In the middle take her hand is already moving when he appears. I wonder which moment viewers notice.</p>
 </section>
 <section class="line" id="evaluation"><div class="tag">02. &nbsp; Proposed evaluation</div>
 <h2>Did the intended meaning come through?</h2>
 <p>I’d start with the audience. I’d keep the framing, gaze, light, sound and duration of the gesture fixed. The split screen above is for comparing the sketches here. In the pilot, each person would see just one clip.</p>
 <figure class="pilotmap" aria-label="Viewer pilot from intended readings to interpretation">
-<figcaption>Before screening · Write down the intended readings</figcaption>
-<div class="versions">
-<div><strong>Before · 2 s</strong><span>She anticipates his arrival and hides the letter.</span></div>
-<div><strong>Together · 3 s</strong><span>We can’t tell whether his arrival prompted her.</span></div>
-<div><strong>After · 4 s</strong><span>She hides the letter in response to his arrival.</span></div>
-</div>
-<svg class="fork" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0V14H500V0M300 0V32M295 26L300 32L305 26"/></svg>
+<figcaption>Viewer pilot &nbsp; / &nbsp; Three timing conditions</figcaption>
+<div class="flowdown" aria-hidden="true">↓</div>
 <div class="screening">One randomly assigned clip per viewer<small>No timing labels, controls or explanation of the scene</small></div>
 <div class="flowdown" aria-hidden="true">↓</div>
 <div class="ask"><small>First response · Before any ratings</small><blockquote>“What is this character doing, and why?”</blockquote></div>
@@ -191,17 +194,30 @@ h2{text-wrap:balance}.sheet .status span:before{display:inline-block;width:14px}
 <div class="result">Compare spontaneous interpretations across the three versions</div>
 </figure>
 <h3>How I’d read the answers</h3>
-<p>One approach I’m considering is qualitative content analysis. I’d keep the first answer separate from the follow-up. Two readers, unaware of which clip each viewer saw, would independently code the first answers for <em>what prompted her action</em> and <em>what she wanted to achieve</em>. They’d discuss differences and keep unexpected interpretations.</p>
+<p>One approach I’m considering is qualitative content analysis. Two readers who don’t know which clip was shown would code the first answers independently, compare notes and keep unexpected readings. I’d use the follow-up separately to learn which cues viewers relied on.</p>
+<div class="codes">
+<div><b>Timing</b><span>Which action does the viewer describe as happening first? Do they refer to the start or the end of the gesture?</span></div>
+<div><b>Cause</b><span>Does the viewer connect her action to an expected arrival, to his appearance, or to something else?</span></div>
+<div><b>Motive</b><span>Is she keeping the letter from him, tidying up, or doing something else?</span></div>
+<div><b>Uncertainty</b><span>Does the viewer explicitly say the connection is unclear? I’d code an unmentioned cause separately.</span></div>
+</div>
 <aside><small>An imagined reply to the “after” take</small>
 <blockquote>“She saw him come in and cleared the desk so they could talk.”</blockquote>
 <p>The viewer picked up the trigger but gave her a different motive. Getting the order of events right tells us only part of the story.</p></aside>
-<p>For each version, I’d report how often viewers expressed its intended reading, alongside the alternatives. For the middle take, I’d count explicit uncertainty separately from answers that simply omit the cause. I’d use the follow-up to see which cues people relied on.</p>
-<details class="criteria"><summary>How I’d judge each reading</summary>
-<table><thead><tr><th>Take</th><th>Evidence in the first answer</th></tr></thead><tbody>
-<tr><td>Before</td><td>Both anticipation and concealment. “She finished reading” suggests a different motive.</td></tr>
-<tr><td>Together</td><td>The viewer explicitly says the link is unclear. Different viewers offering different confident explanations would be a separate finding.</td></tr>
-<tr><td>After</td><td>Both his arrival as the trigger and her intention to hide the letter. Describing the sequence alone leaves the motive open.</td></tr></tbody></table>
-<p>I’d compare each interpretation across all three groups. If viewers give much the same account regardless of timing, I’d revisit the scene before drawing conclusions about either interface.</p></details>
+<p>First I’d compare how often viewers mention concealment in each group. Then I’d look at which explanation accompanies it. If people agree she’s hiding the letter but differ on what prompted her, the gesture may be doing two different kinds of storytelling.</p>
+<details class="criteria"><summary>Expected narrative interpretations · Researcher notes</summary>
+<p>These are my working hypotheses. I’d record them before screening and keep them out of the viewer questions.</p>
+<table><thead><tr><th>What I’d check</th><th>Before</th><th>Together</th><th>After</th></tr></thead><tbody>
+<tr><th>Perceived order</th><td>Letter first</td><td>Both at once</td><td>Man first</td></tr>
+<tr><th>Inferred cause</th><td>Expected arrival</td><td>Link unclear</td><td>His arrival</td></tr>
+<tr><th>Inferred motive</th><td colspan="3">Concealment in all three takes</td></tr>
+<tr><th>Expressed uncertainty</th><td colspan="3">Possibly more frequent in the middle take. No assumed level for the others.</td></tr>
+</tbody></table>
+<p>I’d compare all readings across all three groups. For the middle take, “I can’t tell if she’s reacting to him” would support the intended ambiguity. Two viewers giving different but confident explanations would show disagreement between viewers.</p>
+<p>If the initial answer leaves the order unclear, I could ask about it after the open questions. An optional confidence rating would tell me how sure viewers feel about their own interpretation. Someone might be quite sure the scene is ambiguous.</p></details>
+<details class="criteria"><summary>Where the criteria come from</summary>
+<p>I’ve adapted three distinctions from <a href="https://doi.org/10.1111/j.1467-9280.1995.tb00513.x">Zwaan, Langston &amp; Graesser’s event-indexing model (1995)</a> — time, causality and intentionality. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8710938/">Segmentation in Reading and Film Comprehension (2009)</a> offers a precedent for examining how viewers organise events in film.</p>
+<p>I added explicit uncertainty for this scene. The four prompts are provisional coding guides, not a validated scale. For the method, I’m drawing on <a href="https://pubmed.ncbi.nlm.nih.gov/16204405/">Hsieh &amp; Shannon (2005)</a> on directed content analysis. For the distinction between interpreting a scene and rating one’s confidence, see <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4097944/">Fleming &amp; Lau (2014)</a>.</p></details>
 <p>If timing shapes how viewers read the scene, I’d be curious to compare how directors use text prompts and a timeline to convey the same intention, and whether that intention comes through to viewers.</p>
 </section>
 <section class="line outro"><div class="tag">03. &nbsp; A thought for later</div>
@@ -210,9 +226,9 @@ h2{text-wrap:balance}.sheet .status span:before{display:inline-block;width:14px}
 <p>Imagine the room going quiet. The warmth drains from the desk, a shadow deepens along the wall, and a footstep falls just outside the frame. Together, those small shifts in sound, colour and light can change the rhythm of the scene. We might already be waiting for him by the time he walks in. In a crowded frame, we might notice him a beat late.</p>
 <p>I’d keep those cues fixed for this first sketch. Later, I’d like to ask viewers to replay the shot and mark the moment they remember sensing his arrival. I’d be interested in your thoughts on how to explore that gap. Could her gesture already feel like a response to him, even while the doorway is empty?</p></section>
 <footer><span>Ziluo Zhou &nbsp; / &nbsp; Work in progress</span><a href="#">Back to the sketch ↑</a></footer></main>
-<dialog id="modal"><div class="row"><small>Viewer preview</small><button id="close">Close ×</button></div><div id="view"></div><button id="replay">Replay</button><h3>What is this character doing, and why?</h3><textarea id="answer" rows="3" aria-label="Your interpretation"></textarea><button class="dark" id="next" disabled>Continue</button><div id="follow" hidden><label>What in the scene gave you that impression?<textarea rows="2" id="evidence"></textarea></label><button class="dark" id="reveal">See the intended reading</button></div><p id="reading" hidden></p><p class="hint">A walkthrough only. Your response stays on this page and is discarded on close.</p></dialog>
+<dialog id="modal"><div class="row"><small>Viewer preview</small><button id="close">Close ×</button></div><div id="view"></div><button id="replay">Replay</button><h3>What is this character doing, and why?</h3><textarea id="answer" rows="3" aria-label="Your interpretation"></textarea><button class="dark" id="next" disabled>Continue</button><div id="follow" hidden><label>What in the scene gave you that impression?<textarea rows="2" id="evidence"></textarea></label><button class="dark" id="reveal">Finish preview</button></div><p id="reading" hidden></p><p class="hint">A walkthrough only. Your response stays on this page and is discarded on close.</p></dialog>
 <script>
-const $=id=>document.getElementById(id), labels=['Select','Keep','Reject'], titles=['Before','Together','After'],intents=[...document.querySelectorAll('.versions span')].map(r=>r.textContent);
+const $=id=>document.getElementById(id), labels=['Select','Keep','Reject'], titles=['Before','Together','After'];
 let serial=0;
 function art(el){
  const id='door'+serial++;
@@ -313,5 +329,5 @@ $('blind').onclick=()=>{pause();stopSync();version=Math.floor(Math.random()*3);$
 $('close').onclick=()=>$('modal').close();$('modal').onclose=()=>{cancelAnimationFrame(vr);$('answer').value='';$('answer').readOnly=false;$('next').hidden=false;$('next').disabled=true;$('follow').hidden=true;$('evidence').value='';$('reading').hidden=true};
 $('replay').onclick=replay;$('answer').oninput=()=>$('next').disabled=!$('answer').value.trim();
 $('next').onclick=()=>{$('next').hidden=true;$('answer').readOnly=true;$('follow').hidden=false;$('evidence').focus()};
-$('reveal').onclick=()=>{$('reading').textContent=titles[version]+' — '+intents[version];$('reading').hidden=false;$('reading').scrollIntoView({block:'nearest'})};
+$('reveal').onclick=()=>{$('reading').textContent='Preview complete. No responses have been saved.';$('reading').hidden=false;$('reading').scrollIntoView({block:'nearest'})};
 </script></html>
