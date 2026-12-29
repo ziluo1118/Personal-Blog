@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Directing the Moment · Ziluo Zhou</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,48,500;1,48,500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,48,500;1,48,500&amp;family=Source+Serif+4:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{--ink:#24241f;--red:#af422a;--rule:#dad7cd;background:#fcfbf7;color:var(--ink);font:17px/1.62 'DM Sans',Arial,sans-serif;margin:0}
 main{width:min(1070px,92%);margin:auto}header,footer,.by,nav,.row,.bar,.hero{display:flex;align-items:center;gap:12px;justify-content:space-between}
 header,footer{padding:22px 0;border-bottom:1px solid var(--rule);font-size:14px}footer{border-block:1px solid var(--rule) 0;margin-top:68px}.by{font-weight:600}.by svg{color:var(--red)}nav{gap:26px}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none}
@@ -49,33 +49,93 @@ dialog{border:0;color:inherit;background:#fcfbf7;width:min(570px,95%);max-height
 [hidden]{display:none!important}
 @media(max-width:850px){.bench,.notes,.method{grid-template-columns:1fr;gap:13px}.hero{padding:25px 0}.bench{padding-top:10px}#cue{margin:5px 0 8px}.panel{padding-bottom:4px}.status{font-size:12px}.notes{gap:8px}section,.story{margin-top:42px}.story{font-size:24px}.row{gap:6px}.screen .row{padding:6px 7px;gap:6px}}
 @media(max-width:620px){body{font-size:16px}header,footer{font-size:12px;gap:5px;flex-wrap:wrap}nav{gap:10px}.by{gap:6px}.by svg{width:18px}h1{font-size:10vw}.hero .tag{font-size:10px}#trip{gap:4px}#trip strong{font-size:12px}.status{display:block;font-size:10px;padding:4px}.status span{display:block}#tripbox .row{flex-wrap:wrap}#race{order:3;flex-basis:100%}td,th{font-size:13px}#comparison{grid-template-columns:1fr}.screen .row button{font-size:12px;padding:2px}time{font-size:11px}.tag,small{font-size:10px}}
-</style>
+body{--ink:#302a22;--rule:#bfb49e;--red:#963c24;background:linear-gradient(90deg,#bea7791a,transparent 12%,transparent 88%,#b29c731a),#f2ead7;color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.66' d='M0 0h170v170H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.29;z-index:-1}
+main{width:min(1030px,91%)}
+header,footer,.tag,small,.caption,.key,#trip strong{font:normal 12px/1.5 "Courier New",monospace;letter-spacing:.04em}
+header{padding:24px 0 13px;border-bottom:3px double #8f8067}
+.by,.tag,small{text-transform:uppercase;font-weight:bold;letter-spacing:.09em}.by{font-size:13px}
+nav a:hover{text-decoration:underline}nav{gap:22px}
+.hero{display:flex;text-align:left;justify-content:space-between;padding:38px 0 30px;align-items:center}
+h1{font-size:clamp(52px,7.1vw,90px);letter-spacing:-.055em;margin:5px 0 8px}.intro{font:italic 20px/1.45 'Source Serif 4',Georgia,serif;max-width:680px;margin:0;letter-spacing:0;color:#443c30}
+.memo{display:flex;flex-direction:column;align-items:center;color:#97482d;font:500 26px/1 Caveat,cursive;transform:rotate(-7deg);margin:22px 22px 0 0;white-space:nowrap}.memo svg{margin-top:4px}
+.sheet{--ink:#171917;--red:#ffbb80;color:#f5f2e8;background:#252725;border:1px solid #161812;border-radius:8px;box-shadow:0 3px 3px #37291020,0 12px 25px #472f131c;font:15px/1.45 'DM Sans',system-ui,sans-serif;overflow:hidden}
+.sheet>.bar{padding:11px 19px;border-bottom:1px solid #464843;background:#2c2e2b}
+.sheet .tag,.sheet small{color:#e1dfd3;font:500 12px/1.4 'DM Sans',sans-serif;letter-spacing:.08em}
+.rec{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffad71;margin:0 7px 1px 0}
+.bench{grid-template-columns:1.95fr 1fr;gap:0;padding:0;background:#141614}
+.screen{background:#141614}.screen .row{padding:12px 18px;color:#eee}.screen button{min-width:48px}
+.sheet input{accent-color:#efa967}.sheet button,.sheet textarea{border-color:#50524e;color:#ecebe5;background:#353834;font-size:13px}
+.sheet button:hover,.sheet button[aria-pressed=true]{background:#54554e;color:white;border-color:#99988c}
+#blind,#compare{font-size:13px;padding:5px 9px;color:#dedfd8}#compare:disabled{opacity:.55}
+.panel{align-self:stretch;padding:18px 22px 20px;background:#242624;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #454742}
+#phase{font:500 19px/1.2 'DM Sans',sans-serif;color:#fff;text-transform:none;letter-spacing:-.02em}
+#cue{font-size:14px;line-height:1.4;color:#c8cbc4;margin:6px 0 12px}
+.panel .row{gap:4px}#tl,#tx{color:#bbbeb7;background:#151714;border:0;border-radius:3px}
+#tl[aria-pressed=true],#tx[aria-pressed=true]{color:white;background:#474a44;font-weight:500;box-shadow:inset 0 0 0 1px #64675f}
+.status{gap:9px;background:none;font-size:12px;padding:15px 0 0;display:flex;flex-wrap:wrap}
+.status span,.status .on{color:#c3d9cf}.status span:last-child{color:#ffc38f}.status span:before{content:"◆ ";color:inherit}
+.status .on:before{color:inherit}.status span:not(.on):before{content:"◇ "}
+.scale{margin:9px 8px 10px}
+.ticks{display:flex;justify-content:space-between;color:#babcb5;font:11px monospace;margin:0 -4px}
+.ticks span{width:8px;overflow:visible}
+.tracks{position:relative;background:repeating-linear-gradient(90deg,#454842 0 1px,transparent 1px 16.66667%);padding:3px 0}
+.lane{height:22px;position:relative;display:flex;align-items:center;justify-content:center}
+.lane:before{content:'';position:absolute;left:0;right:0;height:3px;background:#676962;border-radius:2px}
+.fixed i{width:11px;height:11px;transform:rotate(45deg);background:#bcd7ca;box-shadow:0 0 0 2px #222}
+.move input{appearance:none;position:absolute;width:calc(66.66667% + 12px);background:transparent;height:22px;cursor:ew-resize}
+.move input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:#ffb779;transform:rotate(45deg);box-shadow:0 0 0 2px #222}
+.move input::-moz-range-thumb{width:12px;height:12px;background:#ffb779;transform:rotate(45deg);border:0;border-radius:0}
+.needle{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:white;pointer-events:none}
+.needle:before{content:'';position:absolute;top:-1px;left:-3px;border:4px solid transparent;border-top-color:#fff}
+#presets button[aria-pressed=true]{color:#ffbf89;border-color:#cc9465;background:#513c2d}
+.sheet .hint{color:#d7d4c9;font-size:13px;margin:10px 0}
+.sheet .action{background:#f8b779;color:#25211d;font-weight:bold;padding:10px}
+.sheet .action:hover{background:#ffd1a6;color:#25211d}
+.log{padding:13px 19px 17px;border-top:1px solid #464843;background:#2b2d2a}
+.notes{grid-template-columns:1fr 1.85fr;gap:14px}#note{background:#1f211e;resize:vertical;padding:7px 11px}#note::placeholder{color:#b5b6ac}
+#takes button{padding:5px 10px}#takes button[aria-pressed=true]{background:#21231f;border-color:#f6bd86;color:#f6bd86}
+.caption{display:flex;justify-content:space-between;gap:10px;margin-top:14px;color:#625846;letter-spacing:0}.caption a{color:var(--red)}
+.origin{max-width:730px;margin:60px auto 0}.story{font:italic 23px/1.52 'Source Serif 4',Georgia,serif;margin-top:9px}
+section{margin:50px auto 0;padding-top:24px}h2{margin:18px 0 12px;letter-spacing:-.03em}
+#trip{background:#2a2823;padding:12px;gap:9px}#trip strong{color:#fff3d5;display:block;padding:0 0 5px;margin:0}
+#tripbox{width:min(950px,91vw)}#tripbox .row{margin:15px 0}aside{background:#e7dcc1;border-left:2px solid #a39573}#entry{border-color:#948668}
+.key{font:italic 16px/1.5 'Source Serif 4',Georgia,serif;color:#665946;letter-spacing:0}
+.outro h2{font-style:italic}dialog{background:#f4eddd}
+@media(max-width:930px){.bench{grid-template-columns:1.6fr 1fr}.panel{padding:16px}.memo{display:none}}
+@media(max-width:800px){.bench,.notes{grid-template-columns:1fr}.panel{border-top:1px solid #42443e}.hero{padding:22px 0}.intro{font-size:18px}.caption{flex-wrap:wrap}.sheet>.bar,.log{padding:10px 12px}.screen .row{padding:9px 12px}.panel{padding:14px}.notes{gap:9px}}
+@media(max-width:600px){body{font-size:17px}.by{font-size:10px}nav{font-size:11px;gap:12px}header{flex-wrap:wrap;gap:8px}.story{font-size:20px}.hero h1{font-size:10.4vw}.intro{font-size:17px}.origin{margin-top:36px}.sheet .tag,.sheet small{font-size:10px}#compare,#blind{font-size:11px}#trip{padding:6px;gap:4px}#trip strong{font-size:10px;letter-spacing:0}.caption{font-size:11px}.status{font-size:12px}.log>.bar{gap:6px}}
+h2{text-wrap:balance}.sheet .status span:before{display:inline-block;width:14px}.sheet .screen .row button{background:#30322f}.tracks .move input:focus-visible{outline:1px solid #ebb373}</style>
 <main>
-<header><span class="by"><svg width="27" height="21" viewBox="0 0 27 21" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 2h24v17H1zM1 2l12 10L25 2"/></svg>Ziluo Zhou</span><nav><a href="#sketch">Sketch</a><a href="#pilot">Viewer pilot</a><a href="#evaluation">Evaluation</a></nav></header>
-<div class="hero"><span class="tag">An interaction sketch for AI video</span><h1>Directing <em>the Moment</em></h1>
-<p class="intro">She puts away a letter. He walks in. Can the timing of one gesture change what we think she’s doing?</p></div><div id="sketch"></div>
+<header><span class="by">Ziluo Zhou &nbsp; / &nbsp; Film notebook</span><nav><a href="#sketch">Sketch</a><a href="#pilot">Viewer pilot</a><a href="#evaluation">Evaluation</a></nav></header>
+<div class="hero"><div><h1>Directing <em>the Moment</em></h1>
+<p class="intro">She puts a letter away. He walks in. What happens to the story if I ask her to wait one more beat?</p></div>
+<div class="memo">A beat later?<svg width="118" height="41" viewBox="0 0 118 41" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M111 2Q108 33 5 32m13 -9L4 32l14 6"/></svg></div></div><div id="sketch"></div>
 <div class="sheet">
-<div class="bar"><span class="tag">The letter &nbsp; / &nbsp; <span id="num"></span></span><button id="blind">Viewer preview ↗</button></div>
+<div class="bar"><span class="tag"><span class="rec"></span> The letter &nbsp; / &nbsp; <span id="num"></span></span><button id="blind">Viewer preview ↗</button></div>
 <div class="bench">
-<div class="screen"><div id="frame"></div><div class="status"><span id="letterState"></span><span id="entryState"></span></div><div class="row"><button id="play">▶ Play</button><input class="grow" id="scrub" type="range" min="0" max="6" step=".01" aria-label="Scrub shot"><time id="time"></time><button id="speed">1×</button></div></div>
+<div class="screen"><div id="frame"></div><div class="row"><button id="play">▶ Play</button><input class="grow" id="scrub" type="range" min="0" max="6" step=".01" aria-label="Scrub shot"><time id="time"></time><button id="speed">1×</button></div></div>
 <div class="panel">
 <small id="phase"></small>
 <p id="cue"></p>
 <div class="row options"><button id="tl">Timeline</button><button id="tx">Text prompt</button></div>
 <div id="timeline">
-<div class="scale"><span>↓ Entrance · 3.0 s</span><input id="offset" type="range" min="-2" max="2" step=".1" aria-label="Letter out of sight relative to entrance"></div>
-<div class="row options" id="presets"><button>Before</button><button>Together</button><button>After</button></div>
+<div class="status"><span id="entryState"></span><span id="letterState"></span></div><div class="scale">
+<div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6s</span></div>
+<div class="tracks"><div class="lane fixed"><i></i></div>
+<div class="lane move"><input id="offset" type="range" min="-2" max="2" step=".1" aria-label="Time the letter is hidden relative to the entrance"></div>
+<div class="needle"></div></div></div><div class="row options" id="presets"><button>Before</button><button>Together</button><button>After</button></div>
 <p class="hint" id="target"></p></div>
 <div id="prompt" hidden><textarea id="words" rows="3" aria-label="Timing prompt"></textarea><p class="hint">Sketch vocabulary only. Try “1 second before”, “together” or “0.5 seconds after” (up to 2 seconds).</p></div>
 <button class="action" id="save"></button></div></div>
 <div class="log">
-<div class="bar" style="padding:0;border:0"><small>Script supervisor’s log · <span id="logged"></span></small><button id="compare">Compare takes in motion</button></div>
+<div class="bar" style="padding:0;border:0"><small>Take log &nbsp; / &nbsp; <span id="logged"></span></small><button id="compare">Compare saved takes</button></div>
 <div id="takes"></div>
 <div class="notes"><div><div class="row options" id="marks"><button>过 Select</button><button>保 Keep</button><button>废 Reject</button></div></div><textarea id="note" rows="2" placeholder="Director’s note — What felt right? What would you change?" aria-label="Director’s note"></textarea></div>
 <div id="comparison"></div>
 </div></div>
-<p class="hint"><a href="#tripbox">Compare all three timings ↓</a> &nbsp; · &nbsp; Six-second animatic · Both inputs control the same drawing. No model runs here. Reloading clears the log.</p>
-<p class="story">On set, I’d talk an actor through what their character wanted. Sometimes it was only at the monitor that I’d think, <i>hold that look a little longer.</i> How would I give that note to a video model?</p><section class="line" id="pilot"><div class="tag">01 &nbsp; / &nbsp; Viewer pilot</div>
+<div class="caption"><a href="#tripbox">Compare all three timings ↓</a><span>Storyboard only · No video generation · Takes last until reload</span></div>
+<div class="origin"><small>Director’s notes</small><p class="story">On set, I’d talk an actor through what their character wanted. Sometimes it was only at the monitor that I’d think, <i>hold that look a little longer.</i> How would I give that note to an AI video model?</p></div><section class="line" id="pilot"><div class="tag">01. &nbsp; Viewer pilot</div>
 <h2>What made her put the letter away?</h2>
 <p>I’d first check whether moving the gesture changes what viewers infer. The man appears at 3 seconds. Only the timing of the same gesture shifts.</p>
 <div id="tripbox" style="scroll-margin-top:12vh"><div id="trip"></div><div class="row"><button id="sync" class="dark">▶ Compare at ½ speed</button><input id="race" class="grow" aria-label="Scrub all three versions" type="range" min="1" max="5" step=".01" value="2.7"><time id="clock"></time><button id="entry">At entry</button></div><p class="key">Watch all three across the entrance. Try pausing just before he enters, then scrub forward to see which gestures have finished.</p></div>
@@ -90,8 +150,8 @@ dialog{border:0;color:inherit;background:#fcfbf7;width:min(570px,95%);max-height
 <tr><td>4 s · After</td><td>His arrival prompts her to hide the letter.</td><td>She puts it away to greet him.</td></tr></tbody></table>
 <p>At 3 s the gesture ends as he appears, so her hand has already started moving. I’d be curious which moment viewers notice.</p><p>I’d compare how often viewers describe anticipation, a reaction or genuine uncertainty in each version. If the readings barely differ, I’d revisit the scene before testing either interface.</p></details>
 </section>
-<section class="line" id="evaluation"><div class="tag">02 &nbsp; / &nbsp; Proposed evaluation</div>
-<h2>Did the take convey the director’s intent?</h2>
+<section class="line" id="evaluation"><div class="tag">02. &nbsp; Proposed evaluation</div>
+<h2>Did the director’s intent come through?</h2>
 <p>I’d give directors one brief. <b>She hides a private letter because he comes in.</b> Everyone starts with the letter already out of sight when he enters. Directors could keep that take or revise it, explaining their choice either way.</p>
 <p>I’d randomly assign directors to give timing instructions in words or on a timeline. Both groups would use the same base prompt, model and attempt limit. I’d log each revision and have each director pick one final take.</p>
 <div class="method"><div><h3>Timing</h3><small>Frame annotation</small></div><p>I’d mark his first visible frame and the first frame with the letter fully hidden. Did the shot follow the requested order? I’d measure error in seconds only for precise requests, and flag changes in expression or gaze.</p></div>
@@ -103,11 +163,11 @@ dialog{border:0;color:inherit;background:#fcfbf7;width:min(570px,95%);max-height
 <p>For each director’s final take, I’d calculate the proportion of viewers who spontaneously express both ideas. I’d compare those proportions across groups, giving each director equal weight. This measures what viewers volunteer. A viewer might understand something without saying it.</p>
 <details class="refs"><summary>Method notes</summary><p>For the directors’ accounts, I’d draw on <a href="https://repository.ncrm.ac.uk/resources/online/all/video_stimulated_research_methods">Nind’s introduction to video-stimulated recall</a> and <a href="https://doi.org/10.1191/1478088706qp063oa">Braun and Clarke’s thematic analysis</a>. The two predefined codes apply only to viewers’ first answers.</p></details>
 </section>
-<section class="line outro"><div class="tag">03 &nbsp; / &nbsp; Sound and light</div>
-<h2>When does she notice him?</h2>
-<p>While sketching this scene, I found it easy to mark the frame where he appears. I was much less sure when I felt she knew he was there.</p>
-<p>On set, I might let us hear his footsteps in the hall. A shadow across the letter or a strip of cool light on a warm desk could make us uneasy before we see anyone. As a viewer, I may sense his arrival well before I think she does.</p>
-<p>I’d keep those cues fixed for this first comparison. I’d be curious to hear what you think about moving just the footsteps earlier in a later pass. Would the same gesture, on exactly the same frame, start to feel like a response?</p></section>
+<section class="line outro"><div class="tag">03. &nbsp; A thought for later</div>
+<h2>Before he comes into view</h2>
+<p>While drawing the doorway, I found myself wondering when, as a viewer, I first sense that someone is there. I can put a mark on the frame where he appears. I’m less sure where I’d put the other mark.</p>
+<p>Imagine the room going quiet. The warmth drains from the desk, a shadow deepens along the wall, and a footstep falls just outside the frame. Together, those small shifts in sound, colour and light can change the rhythm of the scene. We might already be waiting for him by the time he walks in. In a crowded frame, we might notice him a beat late.</p>
+<p>I’d keep those cues fixed for this first sketch. Later, I’d like to ask viewers to replay the shot and mark the moment they remember sensing his arrival. I’d be interested in your thoughts on how to explore that gap. Could her gesture already feel like a response to him, even while the doorway is empty?</p></section>
 <footer><span>Ziluo Zhou &nbsp; / &nbsp; Work in progress</span><a href="#">Back to the sketch ↑</a></footer></main>
 <dialog id="modal"><div class="row"><small>Viewer preview</small><button id="close">Close ×</button></div><div id="view"></div><button id="replay">Replay</button><h3>What is this character doing, and why?</h3><textarea id="answer" rows="3" aria-label="Your interpretation"></textarea><button class="dark" id="next" disabled>Continue</button><div id="follow" hidden><label>What in the scene gave you that impression?<textarea rows="2" id="evidence"></textarea></label><button class="dark" id="reveal">Reveal the director’s intention</button></div><p id="reading" hidden></p><p class="hint">A walkthrough only. Your response stays on this page and is discarded on close.</p></dialog>
 <script>
@@ -163,7 +223,7 @@ let takes=[{d:-1,method:'Original',mark:-1,note:''}],i=0,t=1.35,d=-1,mode='Timel
 const take=()=>takes[i],name=j=>'Take '+String(j+1).padStart(2,'0'),desc=v=>v===0?'at the entrance':Math.abs(v).toFixed(1)+' s '+(v<0?'before':'after')+' entry';
 let rate=1;
 function status(node,on,txt){node.classList.toggle('on',on);node.textContent=txt}
-function render(){draw(t,d);$('time').textContent=t.toFixed(2)+' s';$('scrub').value=t;status($('letterState'),t>=3+d,(t>=3+d?'Letter hidden':'Letter visible')+' · '+(3+d).toFixed(1)+' s');status($('entryState'),t>=3,(t>=3?'In frame':'Off screen')+' · 3.0 s')}
+function render(){draw(t,d);document.querySelector('.tracks').style.setProperty('--pos',100*t/6+'%');$('time').textContent=t.toFixed(2)+' s';$('scrub').value=t;status($('letterState'),t>=3+d,'Letter hidden  '+(3+d).toFixed(1)+' s');status($('entryState'),t>=3,'Entrance  3.0 s')}
 function pause(){cancelAnimationFrame(raf);running=false;$('play').textContent='▶ Play'}
 function play(){pause();running=true;$('play').textContent='Ⅱ Pause';let last=performance.now();function tick(now){t=Math.min(6,t+Math.max(0,now-last)*rate/1000);last=now;render();if(t<6)raf=requestAnimationFrame(tick);else pause()}raf=requestAnimationFrame(tick)}
 $('speed').onclick=()=>{rate=rate===1?.5:1;$('speed').textContent=rate===1?'1×':'½×'};
@@ -171,9 +231,9 @@ $('play').onclick=()=>{if(running)return pause();if(t>=6||t===3.35||t===1.35)t=0
 $('scrub').oninput=e=>{pause();t=+e.target.value;render()};
 function press(b,s){b.setAttribute('aria-pressed',s)}
 function change(v){
- d=v;$('cue').textContent=d===take().d?name(i)+' · The letter disappears '+desc(d)+'. Choose a timing to replay.':'Preview · The letter disappears '+desc(d)+'. Save to review this take.';$('offset').value=d;$('target').textContent='Letter hidden '+desc(d)+'.';
+ d=v;$('cue').textContent=d===take().d?'Set the moment the letter disappears, relative to his entrance.':'Watch the revised cue before saving it as a new take.';$('offset').value=d;$('target').textContent='Letter hidden '+desc(d)+'.';
  [...$('presets').children].forEach((b,j)=>press(b,j-1===d));
- $('phase').textContent=d===take().d?'Specify the timing':'Revision preview';
+ $('phase').textContent=d===take().d?'Retake timing':'Revision preview';
  $('save').textContent=d===take().d?'Play this cue':'Save & play new take';
  $('num').textContent=name(i)+(d!==take().d?' · draft':'');render()
 }
@@ -181,7 +241,7 @@ function setMode(m){mode=m;let a=m==='Timeline';$('timeline').hidden=!a;$('promp
 $('tl').onclick=()=>setMode('Timeline');$('tx').onclick=()=>setMode('Text');
 $('words').oninput=()=>{let s=$('words').value.toLowerCase(),m=s.match(/(\d*\.?\d+)\s*(?:seconds?|s)\s*(before|after)/),v=m?Number(m[1])*(m[2]==='before'?-1:1):/together|as he enters|same time/.test(s)?0:NaN;
 let valid=Math.abs(v)<=2&&Number.isInteger(Math.abs(v)*10);$('save').disabled=!valid;if(valid)change(v);else $('save').textContent='Use 0–2 seconds in 0.1 s steps'};
-$('offset').oninput=e=>change(+e.target.value);
+$('offset').oninput=e=>{pause();change(+e.target.value)};
 [...$('presets').children].forEach((b,j)=>b.onclick=()=>{pause();t=1;change(j-1);play()});
 let cmpRequest;function log(){cancelAnimationFrame(cmpRequest); $('logged').textContent=name(i);
  $('takes').replaceChildren();takes.forEach((k,j)=>{let b=document.createElement('button');b.textContent=name(j)+' · '+k.method+' · '+(k.d>0?'+':'')+k.d+'s'+(k.mark<0?'':' · '+labels[k.mark]);press(b,j===i);b.onclick=()=>load(j);$('takes').append(b)});
@@ -189,9 +249,9 @@ let cmpRequest;function log(){cancelAnimationFrame(cmpRequest); $('logged').text
  $('note').value=take().note;$('note').ariaLabel='Notes for '+name(i);$('compare').disabled=takes.length<2;
  $('comparison').replaceChildren();if(comp){let frames=[];takes.forEach((k,j)=>{let el=document.createElement('div');$('comparison').append(el);frames.push([art(el),k.d]);let p=document.createElement('div');p.textContent=name(j)+' · '+desc(k.d);el.append(p)});pause();let begin=performance.now();function run(tm){let v=Math.min(5.45,.55+Math.max(0,tm-begin)/2000);frames.forEach(([fn,d])=>fn(v,d));if(v<5.45)cmpRequest=requestAnimationFrame(run)}cmpRequest=requestAnimationFrame(run)}
 }
-$('compare').onclick=()=>{comp=!comp;$('compare').textContent=comp?'Hide comparison':'Compare takes in motion';log()};
+$('compare').onclick=()=>{comp=!comp;$('compare').textContent=comp?'Hide comparison':'Compare saved takes';log()};
 $('note').oninput=e=>take().note=e.target.value;
-function load(j){pause();comp=false;$('compare').textContent="Compare takes in motion";i=j;t=j===0?1.35:3.35;d=take().d;$('cue').textContent=name(i)+' · The letter disappears '+desc(d)+'. Choose a timing to replay.';setMode(mode);log()}
+function load(j){pause();comp=false;$('compare').textContent="Compare saved takes";i=j;t=j===0?1.35:3.35;d=take().d;$('cue').textContent=name(i)+' · The letter disappears '+desc(d)+'. Choose a timing to replay.';setMode(mode);log()}
 $('save').onclick=()=>{if(d!==take().d){takes.push({d,method:mode,mark:-1,note:''});load(takes.length-1)}t=0;play()};
 
 let syncFrame,playingSync=false,resumeAt=1;
