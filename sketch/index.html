@@ -1,9 +1,31 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Directing the Moment · Ziluo Zhou</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,48,500;1,48,500&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#202e3d;font:16px/1.55 system-ui,sans-serif;--red:#ab3a21;--rule:#c7c7bc;--ink:#202e3d}main{width:min(950px,92%);margin:auto}header,footer,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid;letter-spacing:1px}footer{border-top:1px solid;border-bottom:none;margin:48px 0 20px}header,footer,.tag,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.1px}h1,h2,h3,blockquote{font-family:Georgia,serif;font-weight:400;line-height:1.09;margin:0}h1{font-size:clamp(44px,7.3vw,82px);letter-spacing:-.055em;margin:38px 0 12px}em,.tag,b{color:var(--red)}h2{font-size:clamp(29px,4vw,42px);letter-spacing:-.035em;margin:10px 0 15px}h3{font-size:25px;margin:16px 0 10px}p{margin:8px 0 16px}.intro{max-width:790px;font:21px/1.48 Georgia,serif}.line{border-top:1px solid var(--rule);padding-top:22px;margin-top:44px}.sheet{background:#fffef9;border:1px solid #8b908c;box-shadow:4px 5px 0 #e3e0d5;margin:28px 0 12px}.bar{padding:12px 18px;border-bottom:1px solid var(--rule)}.bench{display:grid;grid-template-columns:1.55fr 1fr}.panel{padding:18px;border-left:1px solid var(--rule)}.screen{padding:12px;background-image:radial-gradient(#21364a18 .85px,transparent .9px);background-size:13px 13px;align-self:center}.art{display:block;width:100%;color:var(--ink)}.row{flex-wrap:nowrap;gap:7px}.row>*{min-width:0}.grow,.options button{flex:1}button,textarea{font:inherit;font-size:14px;color:inherit;border:1px solid #aeb1a9;background:#fffef9;border-radius:4px;padding:9px 11px;cursor:pointer}button:hover{border-color:var(--red);color:var(--red)}button[aria-pressed=true],.dark,.dark:hover{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}.action{background:#a93822;border:0;color:white;width:100%;margin-top:12px;font-weight:600}.action:hover{background:#862e1c;color:white}input{accent-color:var(--red);width:100%;cursor:pointer;margin:0;min-height:26px}.hint,time{font-size:14px;color:#53616a}.options button{padding:8px 4px}.hint{margin:9px 0}.log{padding:14px 18px;border-top:1px solid var(--rule)}#takes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}textarea{resize:vertical;cursor:text;width:100%;display:block}#marks{margin:8px 0}.notes{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center}.scale{position:relative;margin:15px 6px 4px;background:linear-gradient(to right,transparent 49.7%,#7088a0 49.7% 50.3%,transparent 50.3%)}.scale span{display:block;text-align:center;font:12px monospace;background:#fffef9;color:#335473}.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:11px 8px}th{background:#eeeade}blockquote{border-left:3px solid var(--red);font-size:24px;padding:4px 18px;margin:18px 0;line-height:1.32}#comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#comparison:empty{display:none}dialog{width:min(550px,95vw);background:#faf8f1;color:inherit;border:1px solid;padding:20px}dialog::backdrop{background:#151d27dd}#answer{margin:14px 0}#prompt{margin-top:12px}.panel p{font-size:15px}a{color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d89137} [hidden]{display:none!important}
 @media(max-width:760px){.bench,.notes,.grid{grid-template-columns:1fr;gap:5px}.panel{border:0;border-top:1px solid var(--rule)}.intro{font-size:19px}.bar,.log,.panel{padding:12px}.screen{padding:6px}header,footer{font-size:10px}td,th{font-size:13px;padding:7px 4px}#comparison{grid-template-columns:1fr}.row{gap:5px}button{padding:8px}h1{margin-top:26px}}
+body{font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;line-height:1.6;font-size:17px;--red:#a43a23}
+header,footer,.tag,small{font:700 12px/1.45 "DM Sans",Arial,sans-serif;letter-spacing:.115em}
+h1,h2,h3,blockquote,.intro{font-family:inherit}
+h1{font-weight:600;letter-spacing:-.065em;line-height:1.05;margin:42px 0 15px}
+h1 em{font:italic 500 1.055em/1 Newsreader,Georgia,serif;letter-spacing:-.048em}
+h2{font-weight:600;letter-spacing:-.045em;line-height:1.14;margin:12px 0 20px}
+h3{font-size:21px;letter-spacing:-.025em;font-weight:600;line-height:1.22}
+.intro{font-size:clamp(20px,2.2vw,25px);line-height:1.38;letter-spacing:-.025em;font-weight:500}
+main>p,.line>p{max-width:78ch}
+section.line{margin-top:54px;padding-top:28px}
+blockquote{font:500 clamp(23px,3vw,31px)/1.24 Newsreader,Georgia,serif;letter-spacing:-.02em;padding-top:6px}
+td,th{padding:13px 12px}td:first-child{font-weight:600}
+details{border-block:1px solid var(--rule);padding:13px 0;margin:20px 0}
+summary{font-weight:600;cursor:pointer;color:var(--red)}
+.method{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:19px 0;border-top:1px solid var(--rule)}
+.method h3,.method p{margin:0}.method small{color:var(--red);display:block;margin:7px 0 0;font-size:10.5px}
+aside{background:#eeebe1;padding:20px 24px;margin-top:12px}
+aside p{margin-bottom:0}.refs a{color:var(--red);text-underline-offset:3px}
+#follow{margin:12px 0}#modal textarea{margin:6px 0 10px}#modal{max-height:94dvh}
+@media(max-width:650px){.method{grid-template-columns:1fr;gap:10px}body{font-size:16px}h1{font-size:clamp(33px,9.8vw,55px)}td,th{padding:8px 4px}header,footer{font-size:10px}.line{margin-top:34px!important}aside{padding:16px}}
 </style>
 <main>
 <header><span>Ziluo Zhou &nbsp; / &nbsp; Research notebook</span><span>Interaction sketch &nbsp; 01</span></header>
@@ -32,29 +54,39 @@
 </div></div>
 <p class="hint">Six-second storyboard simulation. Both controls drive the same drawing. No video model is running. Notes and takes last until you reload.</p>
 <section class="line">
-<div class="tag">02 &nbsp; / &nbsp; Proposed evaluation</div>
-<h2>What did the viewer see?</h2>
-<p>I’d first test whether the timing cue carries the meaning I expect. The entrance is the first frame in which the man is visible. The other cue is the first frame in which the letter is fully out of sight. I’d write down each intended reading before showing anyone the shot.</p>
-<table><thead><tr><th>Letter out of sight</th><th>Intended reading</th><th>Another plausible reading</th></tr></thead><tbody>
-<tr><td>2 s · Before</td><td>She anticipates his arrival and hides the letter.</td><td>She has simply finished reading.</td></tr>
-<tr><td>3 s · Together</td><td>It’s unclear whether his arrival prompted her.</td><td>She heard him approaching.</td></tr>
-<tr><td>4 s · After</td><td>Seeing him prompts her to hide the letter.</td><td>She puts it away to greet him.</td></tr></tbody></table>
-<div class="grid"><div><h3>Ask before suggesting</h3><p>In a separate screening, each viewer would see one randomly assigned version without the brief or controls. I’d keep framing, gaze, sound and gesture duration fixed. Before any ratings, I’d ask the viewer one question.</p>
+<div class="tag">02 &nbsp; / &nbsp; Viewer pilot</div>
+<h2>What made her put the letter away?</h2>
+<p>Before comparing interfaces, I’d check whether shifting one gesture changes the story people tell about it. I’d write down three intended readings in advance. Each viewer would see just one randomly assigned clip, without the brief, timeline or other takes.</p>
 <blockquote>What is this character doing, and why?</blockquote>
-<p>Then I’d ask what in the shot led them to that reading. Two readers, unaware of the version, would code the answers separately for concealment and for what prompted the action. I’d keep unexpected readings and discuss disagreements.</p></div>
-<div><h3>Look for the gap</h3><p>Suppose the letter disappears at exactly four seconds. The director selects the take. A viewer says:</p>
-<blockquote>She saw him come in and cleared the desk so they could talk.</blockquote>
-<p>This imagined viewer picked up the trigger but missed the secrecy. I’d report how often each idea came up, and how often both did. For the middle version, I’d distinguish explicit uncertainty from simply leaving the cause unmentioned.</p></div></div>
+<p>I’d record the first answer before asking, “What in the scene gave you that impression?” Any ratings would come last. This keeps my own reading out of the question.</p>
+<details><summary>Three intended readings to test</summary>
+<p>The man first appears at 3 s. I’d shift the same hand movement, holding its duration, framing, gaze, lighting and soundtrack constant. The times below mark when the letter fully disappears.</p>
+<table><thead><tr><th>Letter hidden</th><th>Intended reading</th><th>Another plausible reading</th></tr></thead><tbody>
+<tr><td>2 s · Before</td><td>She anticipates his arrival and hides the letter.</td><td>She has finished reading.</td></tr>
+<tr><td>3 s · Together</td><td>It’s unclear whether his arrival prompted her.</td><td>She heard him approaching.</td></tr>
+<tr><td>4 s · After</td><td>His arrival prompts her to hide the letter.</td><td>She puts it away to greet him.</td></tr></tbody></table>
+<p>At 3 s the gesture ends as he appears, so her hand has already started moving. I’d be curious which moment viewers notice.</p><p>I’d compare how often viewers describe anticipation, a reaction or genuine uncertainty in each version. If the readings barely differ, I’d revisit the scene before testing either interface.</p></details>
 </section>
-<section class="line"><div class="tag">03 &nbsp; / &nbsp; A small comparison</div>
-<h2>Would I keep the take?</h2>
-<p>For the director comparison, I’d fix one brief across both conditions. <i>His arrival makes her hide a private letter.</i> Directors would start with the same take and revise it using either text alone or the timeline, with the same generation system and revision budget. I’d randomly assign the control and retain each director’s choices and notes.</p>
-<p>On set, we marked takes <b>过</b> (select), <b>保</b> (keep as an alternative) or <b>废</b> (reject). I’d ask what made a director keep one version in reserve. A note like “right moment, too deliberate” tells me something the timestamp misses.</p>
-<p>I’d compare the timing achieved, the director’s judgment and the share of fresh viewers who independently describe both the trigger and the concealment. A director could select a take that lands on cue yet tells viewers a different story.</p>
-<blockquote><small>One question I’d leave open</small><br>When he enters the frame, has she already heard him coming?</blockquote>
+<section class="line"><div class="tag">03 &nbsp; / &nbsp; Proposed evaluation</div>
+<h2>Did the take convey the director’s intent?</h2>
+<p>For the comparison I’d use one brief across both groups. <b>She hides a private letter because he comes in.</b> I’d randomly assign filmmakers to revise the same initial shot with text alone or with the timeline, using the same video model and the same number of attempts. Each director would choose a final take.</p>
+<div class="method"><div><h3>Did the timing change?</h3><small>Frame annotation</small></div><p>Mark his first visible frame and the first frame with the letter fully hidden. Compare the actual order with the director’s request. Where a director specified a precise interval, measure the error in seconds. Flag any changes in gaze or expression that could also alter the reading.</p></div>
+<div class="method"><div><h3>Why keep this take?</h3><small>Replay interview · Thematic analysis</small></div><p>On set we marked takes 过 (select), 保 (keep in reserve) or 废 (reject). I’d replay two takes with the director and ask, “What made you keep this one in reserve?” I’d analyse their notes and interview accounts for recurring reasons behind revisions, including moments when watching a take changed what they wanted.</p></div>
+<div class="method"><div><h3>What came across?</h3><small>Open responses · Content analysis</small></div><p>Fresh viewers would see one final take each. Two coders blind to the condition would independently mark whether each first answer mentions <b>his arrival as the trigger</b> and <b>her wish to conceal the letter</b>. They’d discuss disagreements and retain alternative readings. Silence about a motive would stay distinct from explicit uncertainty.</p></div>
+<aside><small>Worked example &nbsp; / &nbsp; Hypothetical</small>
+<blockquote>“She saw him come in and cleared the desk so they could talk.”</blockquote>
+<p>The viewer connects her action to his arrival. They give her a different motive. Even if the timing is exact and the director selects the take, only one part of the brief comes through.</p></aside>
+<p style="margin-top:20px">My main measure would be the share of viewers who spontaneously mention both ideas for each final take. I’d compare those shares across the two groups of directors, keeping each take’s timing and director’s notes alongside it.</p>
+<details class="refs"><summary>Method notes</summary><p>For the directors’ accounts, I’d draw on <a href="https://repository.ncrm.ac.uk/resources/online/all/video_stimulated_research_methods">Nind’s introduction to video-stimulated recall</a> and <a href="https://doi.org/10.1191/1478088706qp063oa">Braun and Clarke’s thematic analysis</a>. The two predefined codes apply only to viewers’ first answers.</p></details>
+</section>
+<section class="line"><div class="tag">04 &nbsp; / &nbsp; One question I’d leave open</div>
+<h2>When does he arrive for the audience?</h2>
+<p>As a director, I might let footsteps reach the room before the man does. A shadow could cross the letter, or a strip of cool light could fall across a warm desk as the door opens. A viewer might already be expecting someone. They might even feel uneasy before they know why.</p>
+<p>That leaves me with three moments that might fall seconds apart. When do we sense someone is coming? When do we think <em>she</em> knows? When do we actually see him?</p>
+<p>I’d hold those cues steady in the first study. Later, I’d try moving just the sound of the footsteps. Could the same gesture, at the very same frame, suddenly look like a reaction?</p>
 </section>
 <footer><span>Ziluo Zhou &nbsp; / &nbsp; Work in progress</span><a href="#">Back to the sketch ↑</a></footer></main>
-<dialog id="modal"><div class="row"><small>Viewer preview</small><button id="close">Close ×</button></div><div id="view"></div><button id="replay">Replay</button><h3>What is this character doing, and why?</h3><textarea id="answer" rows="3" aria-label="Your interpretation"></textarea><button class="dark" id="reveal" disabled>Reveal the director’s intention</button><p id="reading" hidden></p><p class="hint">A walkthrough only. Your response stays on this page and is discarded on close.</p></dialog>
+<dialog id="modal"><div class="row"><small>Viewer preview</small><button id="close">Close ×</button></div><div id="view"></div><button id="replay">Replay</button><h3>What is this character doing, and why?</h3><textarea id="answer" rows="3" aria-label="Your interpretation"></textarea><button class="dark" id="next" disabled>Continue</button><div id="follow" hidden><label>What in the scene gave you that impression?<textarea rows="2" id="evidence"></textarea></label><button class="dark" id="reveal">Reveal the director’s intention</button></div><p id="reading" hidden></p><p class="hint">A walkthrough only. Your response stays on this page and is discarded on close.</p></dialog>
 <script>
 const $=id=>document.getElementById(id), labels=['Select','Keep','Reject'], titles=['Before','Together','After'],intents=[...document.querySelectorAll('tbody tr')].map(r=>r.cells[1].textContent);
 let serial=0;
@@ -111,7 +143,8 @@ load(0);
 let version;
 function replay(){cancelAnimationFrame(vr);let start=performance.now();function loop(now){let sec=(now-start)/1000;viewer(sec,version-1);if(sec<6)vr=requestAnimationFrame(loop)}vr=requestAnimationFrame(loop)}
 $('blind').onclick=()=>{pause();version=Math.floor(Math.random()*3);$('modal').showModal();replay()};
-$('close').onclick=()=>$('modal').close();$('modal').onclose=()=>{cancelAnimationFrame(vr);$('answer').value='';$('reveal').disabled=true;$('reading').hidden=true};
-$('replay').onclick=replay;$('answer').oninput=()=>$('reveal').disabled=!$('answer').value.trim();
-$('reveal').onclick=()=>{$('reading').textContent=titles[version]+' — '+intents[version]+' What in the shot led you to your reading?';$('reading').hidden=false};
+$('close').onclick=()=>$('modal').close();$('modal').onclose=()=>{cancelAnimationFrame(vr);$('answer').value='';$('answer').readOnly=false;$('next').hidden=false;$('next').disabled=true;$('follow').hidden=true;$('evidence').value='';$('reading').hidden=true};
+$('replay').onclick=replay;$('answer').oninput=()=>$('next').disabled=!$('answer').value.trim();
+$('next').onclick=()=>{$('next').hidden=true;$('answer').readOnly=true;$('follow').hidden=false;$('evidence').focus()};
+$('reveal').onclick=()=>{$('reading').textContent=titles[version]+' — '+intents[version];$('reading').hidden=false;$('reading').scrollIntoView({block:'nearest'})};
 </script></html>
